@@ -2,9 +2,9 @@ name: Generate CV PDFs
 
 # Roda só quando o conteúdo do currículo muda (about/experiences/projects)
 # ou o próprio gerador é alterado. Builda o site, abre /curriculo num
-# Chromium headless (Playwright) e commita os .pdf de volta em public/ —
-# esse commit é o que dispara o deploy de verdade (Workers Builds da
-# Cloudflare, que só copia public/ pra dist/).
+# Chromium headless (Playwright) e commita os .pdf de volta em public/.
+# Ao terminar, o deploy.yml roda de novo (gatilho workflow_run) e publica
+# os PDFs novos no GitHub Pages.
 
 on:
   push:

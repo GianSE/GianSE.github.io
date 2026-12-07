@@ -1,12 +1,9 @@
 name: Build check
 
-# O deploy de verdade é feito pelo Workers Builds da Cloudflare (nativo,
-# conectado direto no repo — ver dashboard Workers & Pages > portifolio >
-# Settings > Builds). Este workflow só valida que o build não quebrou.
+# Valida que o build não quebrou em pull requests. Na main, quem builda e
+# publica é o deploy.yml (GitHub Pages).
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
 

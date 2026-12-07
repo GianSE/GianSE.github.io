@@ -1,2 +1,0 @@
-# Workers Static Assets — SPA fallback configurado via wrangler.toml (not_found_handling)
-# Este arquivo pode ficar vazio; as regras 200 causam loop no Workers Static Assets.

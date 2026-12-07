@@ -23,7 +23,7 @@ export const SITE = {
   cvUrl: '/curriculo',
   githubUrl: 'https://github.com/gianSE',
   linkedinUrl: 'https://www.linkedin.com/in/gian-pedro-rodrigues-3b6a44259/',
-  url: 'https://gianrodrigues.dev',
+  url: 'https://gianse.github.io',
 } as const;
 
 export const NAV_LINKS: NavLink[] = [

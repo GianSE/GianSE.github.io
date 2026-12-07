@@ -10,5 +10,5 @@ cover: "/uploads/article-sso.png"
 externalUrl: ""
 ---
 
-Conteúdo de exemplo de artigo. Edite ou remova pelo Decap CMS — a coleção já
+Conteúdo de exemplo de artigo. Edite ou remova direto neste arquivo .md — a coleção já
 está pronta para receber publicações reais.

@@ -1,73 +1,28 @@
-# Guia de Deploy — Portfólio Gian Pedro Rodrigues
+# Deploy — GitHub Pages
 
-## 1. Cloudflare Pages (portfólio público)
+O site é publicado em **https://gianse.github.io/** pelo GitHub Actions.
 
-1. Acesse https://dash.cloudflare.com → **Workers & Pages** → **Create application** → **Pages**
-2. Conecte seu repositório GitHub (`gianSE/portifolio`)
-3. Configure o build:
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-   - **Node.js version:** 20
-4. Clique em **Save and Deploy**
+## Como funciona
 
-> Os arquivos `public/_redirects` e `public/_headers` são lidos automaticamente pelo Cloudflare Pages.
+- Todo push na `main` roda o [deploy.yml](.github/workflows/deploy.yml): `npm ci` → `npm run build` → publica `dist/` no GitHub Pages.
+- O `index.html` também é copiado como `404.html`, pra rotas diretas (`/curriculo`, `/projetos/...`) funcionarem (fallback de SPA).
+- Quando o conteúdo do currículo muda, o [generate-cv-pdf.yml](.github/workflows/generate-cv-pdf.yml) gera os PDFs, commita em `public/`, e ao terminar dispara o deploy de novo.
+- Pull requests rodam só o [build-check.yml](.github/workflows/build-check.yml).
 
----
+Pra republicar sem fazer commit: aba **Actions** → *Deploy to GitHub Pages* → **Run workflow**.
 
-## 2. Cloudflare Worker (OAuth para o Decap CMS)
+## Configuração (já feita, uma vez só)
 
-### 2.1 Crie o GitHub OAuth App
+- Repo: `GianSE/GianSE.github.io` (esse nome faz o site ficar na raiz do domínio, sem subcaminho).
+- **Settings → Pages → Source:** GitHub Actions.
 
-- GitHub → Settings → Developer settings → OAuth Apps → New OAuth App
-  - **Homepage URL:** `https://gianrodrigues.dev`
-  - **Authorization callback URL:** `https://oauth.gianrodrigues.dev/callback`
-- Copie **Client ID** e gere um **Client Secret**
+## Editando conteúdo
 
-### 2.2 Deploy do Worker
+Edite os arquivos `.md` em `content/` (localmente ou pelo editor web do GitHub) e faça commit na `main`. O site atualiza em ~1 min.
 
-```bash
-cd workers/oauth
-npm install -g wrangler     # se ainda não tiver
-wrangler login
-wrangler deploy
-```
+## Domínio próprio (opcional, futuro)
 
-### 2.3 Configure os secrets
-
-```bash
-wrangler secret put GITHUB_CLIENT_ID
-wrangler secret put GITHUB_CLIENT_SECRET
-wrangler secret put ALLOWED_ORIGIN     # ex.: https://gianrodrigues.dev
-```
-
-### 2.4 Roteamento do Worker
-
-No painel do Worker → **Triggers** → **Custom Domains**:
-- Adicione `oauth.gianrodrigues.dev`
-
----
-
-## 3. Atualize o config.yml do Decap
-
-Em `public/admin/config.yml`, ajuste:
-
-```yaml
-backend:
-  repo: gianSE/portifolio          # seu usuário/repo real
-  base_url: https://oauth.gianrodrigues.dev
-```
-
----
-
-## 4. Acesso ao painel admin
-
-Acesse `https://gianrodrigues.dev/admin` e faça login com sua conta GitHub.
-
----
-
-## 5. Fluxo de atualização de conteúdo
-
-1. Edite pelo painel `/admin`
-2. O Decap faz commit automático no GitHub
-3. Cloudflare Pages detecta o push → rebuild automático em ~30s
-4. O site público reflete as mudanças sem nenhum código alterado
+1. Crie `public/CNAME` contendo só o domínio (ex.: `gianrodrigues.dev`).
+2. No DNS, aponte o domínio pro GitHub Pages (registros A/AAAA do apex ou CNAME → `gianse.github.io`).
+3. Em **Settings → Pages**, informe o domínio e marque *Enforce HTTPS*.
+4. Atualize `url` em `src/data/site.ts`, `public/robots.txt` e `public/sitemap.xml`.

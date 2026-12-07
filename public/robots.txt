@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin
 
-Sitemap: https://gianrodrigues.dev/sitemap.xml
+Sitemap: https://gianse.github.io/sitemap.xml

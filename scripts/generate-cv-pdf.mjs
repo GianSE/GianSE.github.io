@@ -10,7 +10,7 @@
  * Rodar LOCALMENTE (`npm run build && npm run generate-cv-pdf`) sempre que
  * o conteúdo do currículo mudar, e commitar os .pdf resultantes em public/ —
  * assim viram assets estáticos normais, copiados pro build por qualquer
- * pipeline (inclusive o Workers Builds da Cloudflare), sem precisar de
+ * pipeline (inclusive o deploy do GitHub Pages), sem precisar de
  * Playwright/Chromium no ambiente de build de produção.
  *
  * Usa a API programática do Vite para servir dist/ (evita subprocesso

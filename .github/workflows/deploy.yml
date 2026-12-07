@@ -1,0 +1,73 @@
+name: Deploy to GitHub Pages
+
+# Builda o site e publica no GitHub Pages a cada push na main.
+#
+# Também roda quando o workflow "Generate CV PDFs" termina: o commit dos
+# PDFs é feito com o GITHUB_TOKEN, e commits feitos com esse token NÃO
+# disparam outros workflows — sem esse gatilho, o PDF novo só iria pro ar
+# no próximo push manual.
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ['Generate CV PDFs']
+    types: [completed]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Um deploy por vez; um novo push não cancela o deploy que já está rodando.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # No gatilho workflow_run, só publica se a geração dos PDFs deu certo.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # No workflow_run, pega a main mais recente (já com os PDFs novos).
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # GitHub Pages não tem fallback de SPA: qualquer rota direta
+      # (/curriculo, /projetos/x) cairia no 404 padrão. Servindo o próprio
+      # index.html como 404.html, o React Router assume a rota no cliente.
+      - name: SPA fallback
+        run: cp dist/index.html dist/404.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
