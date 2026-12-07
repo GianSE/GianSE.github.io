@@ -91,6 +91,7 @@ export default function CurriculoPage() {
             <ContactItem icon="phone" href={`tel:${SITE.phone.replace(/[^\d+]/g, '')}`} label={SITE.phone} />
             <ContactItem icon="github" href={SITE.githubUrl} label="github.com/GianSE" external />
             <ContactItem icon="linkedin" href={SITE.linkedinUrl} label="linkedin.com/in/gian-pedro-rodrigues" external />
+            <ContactItem icon="academic" href={SITE.lattesUrl} label="lattes.cnpq.br/0590592176808842" external />
           </ul>
         </header>
 

@@ -1,8 +1,9 @@
 name: Generate CV PDFs
 
-# Roda só quando o conteúdo do currículo muda (about/experiences/projects)
-# ou o próprio gerador é alterado. Builda o site, abre /curriculo num
-# Chromium headless (Playwright) e commita os .pdf de volta em public/.
+# Roda só quando o conteúdo do currículo muda (about/experiences/projects,
+# a página /curriculo ou os contatos em site.ts) ou o gerador é alterado.
+# Builda o site, abre /curriculo num Chromium headless (Playwright) e
+# commita os .pdf de volta em public/.
 # Ao terminar, o deploy.yml roda de novo (gatilho workflow_run) e publica
 # os PDFs novos no GitHub Pages.
 
@@ -14,6 +15,9 @@ on:
       - 'content/experiences/**'
       - 'content/projects/**'
       - 'scripts/generate-cv-pdf.mjs'
+      - 'src/pages/CurriculoPage.tsx'
+      - 'src/pages/CurriculoPage.module.css'
+      - 'src/data/site.ts'
   workflow_dispatch: {}
 
 permissions:

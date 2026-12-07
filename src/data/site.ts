@@ -12,7 +12,7 @@ export interface NavLink {
 export interface SocialLink {
   label: string;
   href: string;
-  icon: 'github' | 'linkedin' | 'mail' | 'cv';
+  icon: 'github' | 'linkedin' | 'academic' | 'mail' | 'cv';
 }
 
 export const SITE = {
@@ -23,6 +23,7 @@ export const SITE = {
   cvUrl: '/curriculo',
   githubUrl: 'https://github.com/gianSE',
   linkedinUrl: 'https://www.linkedin.com/in/gian-pedro-rodrigues-3b6a44259/',
+  lattesUrl: 'https://lattes.cnpq.br/0590592176808842',
   url: 'https://gianse.github.io',
 } as const;
 
@@ -39,5 +40,6 @@ export const NAV_LINKS: NavLink[] = [
 export const SOCIAL_LINKS: SocialLink[] = [
   { label: 'GitHub', href: SITE.githubUrl, icon: 'github' },
   { label: 'LinkedIn', href: SITE.linkedinUrl, icon: 'linkedin' },
+  { label: 'Lattes', href: SITE.lattesUrl, icon: 'academic' },
   { label: 'E-mail', href: `mailto:${SITE.email}`, icon: 'mail' },
 ];
