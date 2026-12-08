@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { useInstallPrompt } from '@/hooks/useInstallPrompt';
 import { SITE, SOCIAL_LINKS, NAV_LINKS } from '@/data/site';
 import { useLocale } from '@/hooks/useLocale';
 import { STRINGS } from '@/i18n/strings';
@@ -9,6 +11,8 @@ export function Footer() {
   const year = new Date().getFullYear();
   const { locale } = useLocale();
   const t = STRINGS[locale];
+  const { canInstall, standalone, ios, install } = useInstallPrompt();
+  const [hint, setHint] = useState(false); // navegador sem instalação direta: mostra o caminho
 
   return (
     <footer className={`no-print ${styles.footer}`}>
@@ -32,6 +36,17 @@ export function Footer() {
               </a>
             ))}
           </div>
+          {!standalone && (
+            <>
+              <button type="button" className={styles.install} onClick={() => (canInstall ? install() : setHint(true))}>
+                <Icon name="download" size={16} />
+                {t.footer.install}
+              </button>
+              {hint && !canInstall && (
+                <p className={styles.tagline} role="status">{ios ? t.footer.installIos : t.footer.installMenu}</p>
+              )}
+            </>
+          )}
         </div>
 
         <nav className={styles.nav} aria-label={t.footer.ariaNav}>

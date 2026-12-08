@@ -54,6 +54,8 @@ export function useInstallPrompt() {
   return {
     canInstall: !!deferred && !standalone,
     showIosHint: typeof window !== 'undefined' && isIos() && !standalone,
+    standalone,
+    ios: typeof window !== 'undefined' && isIos(),
     install,
   };
 }
