@@ -4,8 +4,8 @@ role_en: "B.Sc. in Computer Engineering"
 organization: "UTFPR (Universidade Tecnológica Federal do Paraná)"
 area: "Formação"
 area_en: "Education"
-startDate: "2022-08"
-endDate: "2026-12"
+startDate: "2022"
+endDate: "2026"
 current: false
 order: 2
 description: "Engenheiro da Computação pela UTFPR, com TCC em engenharia de dados e iniciação científica publicada."

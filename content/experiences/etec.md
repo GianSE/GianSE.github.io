@@ -4,8 +4,8 @@ role_en: "Accounting Technician"
 organization: "ETEC (Escola Técnica Estadual)"
 area: "Formação"
 area_en: "Education"
-startDate: "2015-01"
-endDate: "2017-12"
+startDate: "2015"
+endDate: "2017"
 current: false
 order: 20
 showInTimeline: false

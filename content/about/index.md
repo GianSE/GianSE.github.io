@@ -30,11 +30,11 @@ expertise_en:
   - "Applied AI with Claude and MCP"
   - "Data governance and secure access"
 paragraphs:
-  - "Engenheiro da Computação pela UTFPR e Analista de Dados na Drogamais. Ajudei a levar a rede de nenhum processo automatizado a um Data Lake com arquitetura medalhão orquestrada de ponta a ponta e dados atualizados em tempo real, na arquitetura Lambda."
+  - "Engenheiro da Computação pela UTFPR e Analista de Dados na Drogamais. Ajudei a levar a rede de nenhum processo automatizado a um Data Lake com arquitetura medalhão orquestrada de ponta a ponta, com a camada analítica em PostgreSQL servindo o BI e dados atualizados em tempo real, na arquitetura Lambda."
   - "Desenvolvo os sistemas corporativos da rede: mais de 30 plataformas em React e Node.js, usadas da diretoria ao cliente final da farmácia, que consomem a camada analítica filtrada por usuário com RLS e login único (SSO) via Authentik. Também criei servidores MCP com RLS, para que cada pessoa da empresa consulte só os dados que pode ver."
   - "Trabalho com ciência de dados, machine learning e OCR, e no TCC fiz previsões com séries temporais. Uso o Claude no dia a dia para desenvolver e analisar dados."
 paragraphs_en:
-  - "Computer Engineer from UTFPR and Data Analyst at Drogamais. I helped take the chain from zero automated processes to a Data Lake with an end-to-end orchestrated medallion architecture and real-time data, on a Lambda architecture."
+  - "Computer Engineer from UTFPR and Data Analyst at Drogamais. I helped take the chain from zero automated processes to a Data Lake with an end-to-end orchestrated medallion architecture, a PostgreSQL analytics layer serving BI and real-time data, on a Lambda architecture."
   - "I build the chain's corporate systems: more than 30 React and Node.js platforms, used from the board of directors to the pharmacy's end customer, consuming the analytics layer filtered per user with RLS and single sign-on (SSO) via Authentik. I also created MCP servers with RLS, so each person in the company queries only the data they are allowed to see."
   - "I work with data science, machine learning and OCR, and my thesis included time series forecasting. I use Claude every day to build software and analyze data."
 stats:
@@ -66,6 +66,7 @@ skills:
       - { name: "DuckDB" }
       - { name: "Parquet" }
       - { name: "SQL" }
+      - { name: "PostgreSQL (serving BI)" }
       - { name: "Governança de dados (RLS)" }
       - { name: "Data Lake (MinIO, Hugging Face)" }
       - { name: "Arquitetura medalhão" }
@@ -82,7 +83,6 @@ skills:
       - { name: "Node.js" }
       - { name: "FastAPI" }
       - { name: "APIs REST" }
-      - { name: "PostgreSQL" }
       - { name: "Tailwind CSS" }
       - { name: "ECharts" }
       - { name: "DuckDB-Wasm" }
@@ -114,8 +114,8 @@ skills:
       - { name: "Cloudflare" }
       - { name: "GitHub Pages" }
       - { name: "Event-Driven" }
-cvSummary: "Engenheiro da Computação pela UTFPR e Analista de Dados na Drogamais, onde ajudei a sair de nenhum processo automatizado para um Data Lake com arquitetura medalhão orquestrada da ingestão à camada analítica e dados em tempo real (arquitetura Lambda). Desenvolvo sistemas corporativos com SSO via Authentik: mais de 30 plataformas em React e Node.js, usadas da diretoria da rede ao cliente final da farmácia, com dados filtrados por usuário via RLS, inclusive em servidores MCP. Experiência com ciência de dados, machine learning, OCR e previsões com séries temporais, e uso do Claude no desenvolvimento e na análise."
-cvSummary_en: "Computer Engineer from UTFPR and Data Analyst at Drogamais, where I helped go from zero automated processes to a Data Lake with a medallion architecture orchestrated from ingestion to the analytics layer and real-time data (Lambda architecture). I build corporate systems with SSO via Authentik: more than 30 React and Node.js platforms, used from the chain's board of directors to the pharmacy's end customer, with data filtered per user via RLS, including in MCP servers. Experience with data science, machine learning, OCR and time series forecasting, and I use Claude in development and analysis."
+cvSummary: "Engenheiro da Computação pela UTFPR e Analista de Dados na Drogamais, onde ajudei a sair de nenhum processo automatizado para um Data Lake com arquitetura medalhão orquestrada da ingestão à camada analítica em PostgreSQL, que serve o BI, e dados em tempo real (arquitetura Lambda). Desenvolvo sistemas corporativos com SSO via Authentik: mais de 30 plataformas em React e Node.js, usadas da diretoria da rede ao cliente final da farmácia, com dados filtrados por usuário via RLS, inclusive em servidores MCP. Experiência com ciência de dados, machine learning, OCR e previsões com séries temporais, e uso do Claude no desenvolvimento e na análise."
+cvSummary_en: "Computer Engineer from UTFPR and Data Analyst at Drogamais, where I helped go from zero automated processes to a Data Lake with a medallion architecture orchestrated from ingestion to a PostgreSQL analytics layer that serves BI, and real-time data (Lambda architecture). I build corporate systems with SSO via Authentik: more than 30 React and Node.js platforms, used from the chain's board of directors to the pharmacy's end customer, with data filtered per user via RLS, including in MCP servers. Experience with data science, machine learning, OCR and time series forecasting, and I use Claude in development and analysis."
 cvObjective: "Atuar como Engenheiro de Dados, projetando arquiteturas de dados, pipelines orquestrados e acesso governado à informação, com IA aplicada ao negócio."
 cvObjective_en: "To work as a Data Engineer, designing data architectures, orchestrated pipelines and governed access to information, with AI applied to the business."
 languages:
