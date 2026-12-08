@@ -56,7 +56,7 @@ export function Navbar() {
     >
       <nav className={`container ${styles.nav}`} aria-label={t.navbar.ariaNav}>
         <button className={styles.brand} onClick={() => go('hero')}>
-          <span className={styles.brandMark}>G</span>
+          <img src="/logo.png" alt="" width={34} height={34} className={styles.brandMark} />
           <span className={styles.brandName}>Gian Pedro Rodrigues</span>
         </button>
 

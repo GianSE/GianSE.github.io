@@ -33,15 +33,9 @@
 }
 
 .brandMark {
-  display: grid;
-  place-items: center;
   width: 34px;
   height: 34px;
   border-radius: var(--radius-md);
-  font-family: var(--font-mono);
-  font-weight: var(--fw-bold);
-  color: #fff;
-  background: var(--gradient-brand);
   box-shadow: var(--shadow-glow);
 }
 
