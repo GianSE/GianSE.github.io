@@ -23,8 +23,8 @@ const BOTTOM_ITEMS = [
   { id: 'hero', icon: 'home', covers: ['hero', 'about', 'skills'] },
   { id: 'projects', icon: 'folder', covers: ['projects', 'architectures'] },
   { id: 'timeline', icon: 'clock', covers: ['timeline'] },
-  { id: 'cv', icon: 'download', covers: [] },
   { id: 'contact', icon: 'mail', covers: ['contact'] },
+  { id: 'cv', icon: 'download', covers: [] },
 ] as const satisfies readonly { id: string; icon: IconName; covers: readonly string[] }[];
 
 export function Navbar() {
