@@ -15,6 +15,17 @@ import styles from './Navbar.module.css';
 
 const NAV_IDS = NAV_LINKS.map((l) => l.id);
 
+/** Ícone de cada seção no menu do computador (aparece na atual e no mouse). */
+const NAV_ICONS: Record<string, IconName> = {
+  hero: 'home',
+  about: 'user',
+  projects: 'folder',
+  architectures: 'layers',
+  timeline: 'clock',
+  skills: 'sparkles',
+  contact: 'mail',
+};
+
 /**
  * Atalhos do celular: só cinco, para não apertar. As seções sem atalho
  * mantêm marcado o item anterior a elas (`covers`).
@@ -75,6 +86,9 @@ export function Navbar() {
                 onClick={() => go(link.id)}
                 aria-current={isHome && activeId === link.id ? 'true' : undefined}
               >
+                <span className={styles.linkIcon} aria-hidden="true">
+                  <Icon name={NAV_ICONS[link.id]} size={15} />
+                </span>
                 {t.nav[link.id as keyof typeof t.nav]}
               </button>
             </li>

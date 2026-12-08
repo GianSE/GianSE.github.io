@@ -51,6 +51,9 @@
 
 .link {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
   padding: var(--space-2) var(--space-3);
   font-size: var(--fs-sm);
   color: var(--text-muted);
@@ -75,6 +78,33 @@
   height: 2px;
   border-radius: var(--radius-full);
   background: var(--gradient-brand);
+}
+
+/* ícone recolhido; abre na seção atual, no mouse e no foco do teclado */
+.linkIcon {
+  display: inline-flex;
+  width: 0;
+  overflow: hidden;
+  opacity: 0;
+  color: var(--brand-3);
+  transition:
+    width var(--dur-base) var(--ease-out),
+    margin var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+.linkIcon svg { flex-shrink: 0; }
+.link:hover .linkIcon,
+.link:focus-visible .linkIcon,
+.linkActive .linkIcon {
+  width: 15px;
+  margin-right: 6px;
+  opacity: 1;
+}
+/* telas médias: menu mais justo para os ícones caberem */
+@media (min-width: 881px) and (max-width: 1100px) {
+  .nav, .links { gap: 0; }
+  .link { padding-inline: var(--space-2); }
+  .brandName { display: none; }
 }
 
 /* Ações */

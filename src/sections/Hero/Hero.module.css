@@ -220,8 +220,20 @@
   }
   .badge { font-size: var(--fs-xs); }
   .name { margin-top: var(--space-3); }
-  .actions { order: 1; margin-top: var(--space-4); }
-  .actions > :first-child { width: 100%; justify-content: center; }
+  /* "Fale comigo" sozinho na primeira linha, sem esticar pela tela toda */
+  .actions {
+    order: 1;
+    margin-top: var(--space-4);
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+  }
+  .actions > :first-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    min-width: 220px;
+    justify-content: center;
+  }
   .subtitle, .socials { order: 2; }
 }
 
