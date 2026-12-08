@@ -159,6 +159,7 @@ export function localizeExperience(experience: Experience, locale: Locale): Expe
     area: experience.area_en || experience.area,
     description: experience.description_en || experience.description,
     highlights: experience.highlights_en?.length ? experience.highlights_en : experience.highlights,
+    keyPoints: experience.keyPoints_en?.length ? experience.keyPoints_en : experience.keyPoints,
   };
 }
 

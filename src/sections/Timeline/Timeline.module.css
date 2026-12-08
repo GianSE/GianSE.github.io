@@ -50,7 +50,6 @@
   grid-column: 1;
   grid-row: 1;
   margin-right: var(--space-5);
-  text-align: right;
 }
 
 /* Card lado direito */
@@ -58,16 +57,6 @@
   grid-column: 3;
   grid-row: 1;
   margin-left: var(--space-5);
-}
-
-/* Alinha o meta (área + datas) para itens à direita */
-.right .cardMeta {
-  flex-direction: row-reverse;
-}
-
-.right .highlights .highlight {
-  flex-direction: row-reverse;
-  text-align: right;
 }
 
 /* Marcador */
@@ -125,24 +114,25 @@
 .org  { font-size: var(--fs-sm); color: var(--text-muted); }
 .desc { font-size: var(--fs-sm); color: var(--text-muted); line-height: var(--lh-normal); }
 
-.highlights { display: flex; flex-direction: column; gap: 4px; }
-
-.highlight {
-  display: flex;
-  gap: var(--space-2);
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
+/* o essencial: poucas linhas, em tamanho de leitura */
+.points, .more ul { display: flex; flex-direction: column; gap: var(--space-2); list-style: none; padding: 0; }
+.points li, .more li { position: relative; padding-left: var(--space-4); line-height: var(--lh-normal); }
+.points li { font-size: var(--fs-sm); color: var(--text); }
+.more li { font-size: var(--fs-xs); color: var(--text-muted); }
+.points li::before, .more li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+  color: var(--brand-3);
 }
-
-.bullet { color: var(--brand-3); font-weight: bold; flex-shrink: 0; }
-
-.currentBadge {
-  display: inline-block;
-  font-family: var(--font-mono);
+.more summary {
+  cursor: pointer;
+  width: fit-content;
   font-size: var(--fs-xs);
-  color: #22c55e;
-  margin-top: var(--space-1);
+  color: var(--brand-3);
 }
+.more ul { margin-top: var(--space-3); }
 
 /* =================== Mobile: linha à esquerda, todos os cards à direita =================== */
 @media (max-width: 720px) {
@@ -167,13 +157,5 @@
     grid-column: 2;
     grid-row: 1;
     margin: 0;
-    text-align: left;
-  }
-
-  .right .cardMeta { flex-direction: row; }
-
-  .right .highlights .highlight {
-    flex-direction: row;
-    text-align: left;
   }
 }

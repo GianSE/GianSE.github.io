@@ -10,6 +10,15 @@ current: false
 order: 2
 description: "Engenheiro da Computação pela UTFPR, com TCC em engenharia de dados e iniciação científica publicada."
 description_en: "Computer Engineer from UTFPR, with a data engineering thesis and published undergraduate research."
+# o que aparece no card da trajetória (o resto fica em "Ver detalhes")
+keyPoints:
+  - "TCC sobre o emprego em tecnologia no Brasil (MercadoTech)"
+  - "Pesquisa publicada no SBrT 2026 e no SICITE 2026"
+  - "CanSat Competition 2024, nos EUA"
+keyPoints_en:
+  - "Thesis on tech employment in Brazil (MercadoTech)"
+  - "Research published at SBrT 2026 and SICITE 2026"
+  - "CanSat Competition 2024, in the USA"
 highlights:
   - "TCC: MercadoTech, o emprego formal em tecnologia no Brasil com dados públicos da RAIS e do CAGED e previsões com séries temporais"
   - "Iniciação científica em comunicação semântica com aprendizado federado, publicada no SBrT 2026 e no SICITE 2026"

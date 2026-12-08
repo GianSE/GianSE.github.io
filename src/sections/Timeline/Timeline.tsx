@@ -72,20 +72,20 @@ export function Timeline() {
                   </div>
                   <h3 className={styles.role}>{exp.role}</h3>
                   <p className={styles.org}>{exp.organization}</p>
-                  <p className={styles.desc}>{exp.description}</p>
-
-                  {exp.highlights.length > 0 && (
-                    <ul className={styles.highlights}>
-                      {exp.highlights.slice(0, 7).map((h) => (
-                        <li key={h} className={styles.highlight}>
-                          <span className={styles.bullet} aria-hidden="true">›</span>{h}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {exp.current && (
-                    <span className={styles.currentBadge}>● {t.current}</span>
+                  {exp.keyPoints?.length ? (
+                    <>
+                      <ul className={styles.points}>
+                        {exp.keyPoints.map((k) => <li key={k}>{k}</li>)}
+                      </ul>
+                      <details className={styles.more}>
+                        <summary>{t.details}</summary>
+                        <ul>
+                          {exp.highlights.map((h) => <li key={h}>{h}</li>)}
+                        </ul>
+                      </details>
+                    </>
+                  ) : (
+                    <p className={styles.desc}>{exp.description}</p>
                   )}
                 </motion.div>
               </motion.li>

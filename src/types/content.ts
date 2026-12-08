@@ -83,6 +83,9 @@ export interface Experience extends ContentMeta {
   description_en?: string;
   highlights: string[];
   highlights_en?: string[];
+  /** 2 ou 3 frases curtas: o destaque do card na trajetória */
+  keyPoints?: string[];
+  keyPoints_en?: string[];
   order?: number;
   /** false = aparece só no currículo, não na Timeline pública do portfólio (default true) */
   showInTimeline?: boolean;

@@ -9,6 +9,15 @@ current: true
 order: 1
 description: "Numa das maiores redes de farmácias do Paraná, ajudei a sair de nenhum processo automatizado para um Data Lake com dados em tempo real, mais de 30 plataformas e acesso aos dados filtrado por usuário."
 description_en: "At one of the largest pharmacy chains in Paraná, I helped go from zero automated processes to a Data Lake with real-time data, more than 30 platforms and per-user filtered data access."
+# o que aparece no card da trajetória (o resto fica em "Ver detalhes")
+keyPoints:
+  - "Data Lake em tempo real, onde antes nada era automatizado"
+  - "Mais de 30 plataformas, da diretoria ao cliente final"
+  - "Acesso aos dados por usuário, inclusive para IA (RLS, SSO e MCP)"
+keyPoints_en:
+  - "Real-time Data Lake where nothing used to be automated"
+  - "More than 30 platforms, from the board to the end customer"
+  - "Per-user data access, including for AI (RLS, SSO and MCP)"
 highlights:
   - "Automação de toda a coleta de dados, numa empresa que partiu de nenhum processo automatizado"
   - "Data Lake com arquitetura medalhão orquestrada de ponta a ponta, da ingestão à camada analítica em PostgreSQL, que serve o BI e as plataformas (Polars, DuckDB, Prefect)"

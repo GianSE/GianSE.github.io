@@ -74,6 +74,7 @@ export const STRINGS = {
       title: 'Evolução profissional',
       subtitle: 'A jornada de desenvolvimento web à engenharia de dados e arquitetura corporativa.',
       current: 'Atual',
+      details: 'Ver detalhes',
     },
     contact: {
       eyebrow: '// contato',
@@ -216,6 +217,7 @@ export const STRINGS = {
       title: 'Professional journey',
       subtitle: 'From web development to data engineering and corporate architecture.',
       current: 'Current',
+      details: 'See details',
     },
     contact: {
       eyebrow: '// contact',
