@@ -1,6 +1,6 @@
 /** Último recurso se uma página não abrir: sem pilha de erro na tela do visitante. */
 export function ErrorScreen() {
-  const en = localStorage.getItem('locale') === 'en';
+  const en = document.documentElement.lang === 'en';
   return (
     <div style={{ minHeight: '100vh', display: 'grid', placeContent: 'center', justifyItems: 'center', gap: 16, padding: 24, textAlign: 'center' }}>
       <p>{en ? "This page didn't load." : 'Não consegui abrir esta página.'}</p>

@@ -42,7 +42,7 @@ async function normalizeForReproducibility(path) {
 async function generatePdf(browser, baseUrl, locale) {
   const context = await browser.newContext();
   await context.addInitScript((l) => {
-    window.localStorage.setItem('locale', l);
+    window.localStorage.setItem('lang-choice', l);
   }, locale);
 
   const page = await context.newPage();

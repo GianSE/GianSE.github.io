@@ -9,14 +9,17 @@ import {
 } from 'react';
 import type { Locale, LocaleContextValue } from '@/types/locale';
 
-const STORAGE_KEY = 'locale';
+// guarda só a escolha feita no botão; sem escolha, vale o idioma do aparelho.
+// (a chave antiga, 'locale', era gravada sozinha em toda visita, por isso mudou)
+const STORAGE_KEY = 'lang-choice';
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
 function getInitialLocale(): Locale {
   if (typeof window === 'undefined') return 'pt';
-  const stored = window.localStorage.getItem(STORAGE_KEY) as Locale | null;
+  const stored = window.localStorage.getItem(STORAGE_KEY);
   if (stored === 'pt' || stored === 'en') return stored;
-  return 'pt';
+  const device = navigator.languages?.[0] ?? navigator.language ?? 'pt';
+  return device.toLowerCase().startsWith('pt') ? 'pt' : 'en';
 }
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
@@ -24,13 +27,15 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.setAttribute('lang', locale === 'pt' ? 'pt-BR' : 'en');
-    window.localStorage.setItem(STORAGE_KEY, locale);
   }, [locale]);
 
-  const setLocale = useCallback((next: Locale) => setLocaleState(next), []);
+  const setLocale = useCallback((next: Locale) => {
+    window.localStorage.setItem(STORAGE_KEY, next);
+    setLocaleState(next);
+  }, []);
   const toggleLocale = useCallback(
-    () => setLocaleState((prev) => (prev === 'pt' ? 'en' : 'pt')),
-    [],
+    () => setLocale(locale === 'pt' ? 'en' : 'pt'),
+    [locale, setLocale],
   );
 
   const value = useMemo<LocaleContextValue>(
