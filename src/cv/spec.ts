@@ -93,6 +93,7 @@ export function buildView(data: CvData, spec: CvSpec | null, fallbackLang: Lang)
 
   return {
     lang,
+    photo: spec.photo === true,
     person: data.person,
     headline: spec.headline || pick(data.person.headline, lang),
     summary: spec.summary ?? (pick(data.summary, lang) || undefined),
@@ -295,6 +296,7 @@ const lines = (text: string | undefined, perLine: number) => (text ? Math.ceil(t
 
 export function estimatePageFill(view: CvView): number {
   let total = 7.5; // cabeçalho: nome, cargo, contatos
+  if (view.photo) total += 1; // a foto aumenta o cabeçalho
   const section = () => (total += 2.4);
 
   if (view.summary) { section(); total += lines(view.summary, 108); }

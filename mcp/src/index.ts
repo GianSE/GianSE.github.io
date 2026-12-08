@@ -32,6 +32,7 @@ Regras:
 - Ordene bullets e competências pelo que a vaga mais pede.
 - Escreva direto, sem travessões e sem frases infladas.
 - Use o idioma da vaga ("pt" ou "en"); ao reescrever, escreva nesse idioma.
+- Sem foto, a não ser que a vaga peça ou a pessoa peça ("photo": true).
 - Requisito que a pessoa não tem fica de fora do currículo e é apontado na resposta.`;
 
 const bulletSchema = {
@@ -95,6 +96,7 @@ const TOOLS = [
           },
         },
         languages: { type: 'boolean', description: 'incluir idiomas (padrão true)' },
+        photo: { type: 'boolean', description: 'foto no cabeçalho; só quando a vaga pedir ou a pessoa quiser (padrão false)' },
       },
       required: ['vaga', 'lang', 'summary', 'experience', 'skills'],
     },

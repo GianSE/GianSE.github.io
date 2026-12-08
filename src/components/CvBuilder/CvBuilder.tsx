@@ -194,6 +194,7 @@ export function CvBuilder({ data, spec, uiLang, pageFill, onChange }: Props) {
           </Check>
         )}
         <Check checked={hasLanguages} onToggle={() => set({ languages: !hasLanguages })}>{t.languages}</Check>
+        <Check checked={Boolean(spec.photo)} onToggle={() => set({ photo: spec.photo ? undefined : true })}>{t.photo}</Check>
       </details>
 
       {entryGroup('experience', t.experience)}

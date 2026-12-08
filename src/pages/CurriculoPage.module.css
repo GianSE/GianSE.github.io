@@ -317,7 +317,22 @@
   white-space: nowrap;
 }
 
+.headRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+.headText { flex: 1; min-width: 0; }
+.photo {
+  width: 96px;
+  height: 120px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
 @media (max-width: 640px) {
+  .photo { width: 72px; height: 90px; }
   .sheet {
     padding: var(--space-6) var(--space-5);
   }
@@ -379,6 +394,12 @@
   }
   .header {
     margin-bottom: 14pt;
+  }
+  .photo {
+    width: 19mm;
+    height: 23mm;
+    border-radius: 4pt;
+    print-color-adjust: exact;
   }
   .header::after {
     background: var(--cv-blue);

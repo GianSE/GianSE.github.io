@@ -5,6 +5,7 @@ import { useLocale } from '@/hooks/useLocale';
 import { STRINGS } from '@/i18n/strings';
 import { formatMonthYear } from '@/utils/format';
 import { buildMasterCv } from '@/cv/master';
+import { getAbout } from '@/services/content.service';
 import { buildView, decodeSpec, encodeSpec, estimatePageFill, fullSpec } from '@/cv/spec';
 import type { CvSpec, Lang, ViewEntry } from '@/cv/types';
 import { CvBuilder } from '@/components/CvBuilder/CvBuilder';
@@ -68,6 +69,7 @@ export default function CurriculoPage() {
   useSeo({ title: ui.seoTitle, path: '/curriculo' });
 
   const data = useMemo(() => buildMasterCv(), []);
+  const photoSrc = getAbout()?.avatar;
   const [params, setParams] = useSearchParams();
   const code = params.get('v');
   const isDefault = code === 'padrao';
@@ -179,15 +181,21 @@ export default function CurriculoPage() {
         {/* data-ready: o gerador de PDF espera a receita aplicada */}
         <article className={styles.sheet} data-ready={loading ? undefined : 'true'} lang={lang}>
           <header className={styles.header}>
-            <h1 className={styles.name}>{view.person.name}</h1>
-            <p className={styles.tagline}>{view.headline}</p>
-            <ul className={styles.contacts}>
-              <ContactItem icon="mail" href={`mailto:${view.person.email}`} label={view.person.email} />
-              <ContactItem icon="phone" href={`tel:${view.person.phone.replace(/[^\d+]/g, '')}`} label={view.person.phone} />
-              <ContactItem icon="link" href={view.person.url} label={hostOf(view.person.url)} external />
-              <ContactItem icon="linkedin" href={view.person.linkedin} label="linkedin.com/in/gian-pedro-rodrigues" external />
-              <ContactItem icon="github" href={view.person.github} label="github.com/GianSE" external />
-            </ul>
+            <div className={styles.headRow}>
+              <div className={styles.headText}>
+                <h1 className={styles.name}>{view.person.name}</h1>
+                <p className={styles.tagline}>{view.headline}</p>
+                <ul className={styles.contacts}>
+                  <ContactItem icon="mail" href={`mailto:${view.person.email}`} label={view.person.email} />
+                  <ContactItem icon="phone" href={`tel:${view.person.phone.replace(/[^\d+]/g, '')}`} label={view.person.phone} />
+                  <ContactItem icon="link" href={view.person.url} label={hostOf(view.person.url)} external />
+                  <ContactItem icon="linkedin" href={view.person.linkedin} label="linkedin.com/in/gian-pedro-rodrigues" external />
+                  <ContactItem icon="github" href={view.person.github} label="github.com/GianSE" external />
+                </ul>
+              </div>
+              {/* depois do texto no HTML: leitores automáticos pegam o nome primeiro */}
+              {view.photo && photoSrc && <img src={photoSrc} alt="" className={styles.photo} />}
+            </div>
           </header>
 
           {view.summary && (

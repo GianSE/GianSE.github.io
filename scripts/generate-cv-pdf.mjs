@@ -59,6 +59,10 @@ async function generatePdf(browser, baseUrl, locale) {
   await page.pdf({ path, format: 'A4', printBackground: true });
   await normalizeForReproducibility(path);
 
+  // trava: o currículo publicado tem de caber em 1 página
+  const pages = (await readFile(path, 'latin1')).match(/\/Type\s*\/Page(?![a-z])/g)?.length ?? 0;
+  if (pages !== 1) throw new Error(`${path} saiu com ${pages} páginas (esperado: 1).`);
+
   await context.close();
   console.log(`✓ ${path}`);
 }

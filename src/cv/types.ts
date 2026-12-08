@@ -116,6 +116,8 @@ export interface CvSpec {
   skills?: SpecSkillLine[];
   /** padrão: true */
   languages?: boolean;
+  /** foto no cabeçalho, para vagas que pedem (padrão: false) */
+  photo?: boolean;
 }
 
 /* ------------------------------------------------------------------ */
@@ -143,6 +145,7 @@ export interface ViewProject {
 
 export interface CvView {
   lang: Lang;
+  photo?: boolean;
   person: CvPerson;
   headline: string;
   summary?: string;

@@ -176,7 +176,7 @@ p {
 }
 
 /* celular: a barra de atalhos fica fixa embaixo */
-@media (max-width: 880px) {
+@media screen and (max-width: 880px) {
   body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
 }
 
