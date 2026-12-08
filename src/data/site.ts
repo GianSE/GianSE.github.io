@@ -33,7 +33,7 @@ export const SITE = {
    * É feita para ficar no site: só permite mandar mensagem para o e-mail dono dela.
    * Vazia = o botão não aparece.
    */
-  web3formsKey: '' as string,
+  web3formsKey: 'e767c050-d766-4068-aac6-8bc2c6c2103e' as string,
 } as const;
 
 const ALL_NAV_LINKS: NavLink[] = [

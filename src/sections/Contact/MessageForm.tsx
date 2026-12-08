@@ -6,8 +6,8 @@ import { Icon } from '@/components/Icon/Icon';
 import styles from './Contact.module.css';
 
 /**
- * Mensagem escrita no site e enviada pelo canal que a pessoa escolher. Sem
- * servidor: abre o Gmail, o app de e-mail ou o WhatsApp com o texto pronto.
+ * Mensagem escrita no site. "Enviar" manda por e-mail sem sair da página (via
+ * Web3Forms); os outros botões abrem Gmail, app de e-mail ou WhatsApp com o texto.
  * O LinkedIn não aceita texto vindo de fora, então copiamos e abrimos o perfil.
  */
 export function MessageForm() {
