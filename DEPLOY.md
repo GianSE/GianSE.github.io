@@ -1,4 +1,4 @@
-# Deploy — GitHub Pages
+# Deploy: GitHub Pages
 
 O site é publicado em **https://gianse.github.io/** pelo GitHub Actions.
 

@@ -4,6 +4,10 @@ export type IconName =
   | 'github'
   | 'linkedin'
   | 'academic'
+  | 'sparkles'
+  | 'share'
+  | 'link'
+  | 'check'
   | 'mail'
   | 'menu'
   | 'close'
@@ -43,6 +47,46 @@ const PATHS: Record<IconName, JSX.Element> = {
       strokeLinecap="round"
       strokeLinejoin="round"
       d="M22 10L12 5 2 10l10 5 10-5Z M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5 M22 10v6"
+    />
+  ),
+  sparkles: (
+    <path
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z M5 3v4 M3 5h4 M19 17v4 M17 19h4"
+    />
+  ),
+  share: (
+    <path
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M12 3v12 M7 8l5-5 5 5 M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"
+    />
+  ),
+  link: (
+    <path
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7 M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"
+    />
+  ),
+  check: (
+    <path
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M5 12l5 5 9-10"
     />
   ),
   mail: (

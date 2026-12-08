@@ -3,8 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0a0b10" />
+
+    <!-- PWA: instalar no celular -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Gian Pedro" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,29 +21,36 @@
       rel="stylesheet"
     />
 
-    <title>Gian Pedro Rodrigues — Engenheiro de Software e Dados</title>
+    <title>Gian Pedro Rodrigues · Engenheiro de Software e Dados</title>
     <meta
       name="description"
-      content="Portfólio de Gian Pedro Rodrigues — Engenheiro de Software e Dados. Construindo plataformas corporativas escaláveis, arquiteturas de dados e soluções de autenticação centralizada."
+      content="Portfólio de Gian Pedro Rodrigues, Engenheiro de Software e Dados. Pipelines de dados, data lakes abertos, pesquisa em IA e plataformas web."
     />
     <meta name="author" content="Gian Pedro Rodrigues" />
+    <link rel="canonical" href="https://gianse.github.io/" />
 
-    <!-- Open Graph -->
+    <!-- Prévia do link (WhatsApp, LinkedIn etc. não rodam JS: precisa estar no HTML) -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Gian Pedro Rodrigues — Engenheiro de Software e Dados" />
+    <meta property="og:site_name" content="Gian Pedro Rodrigues" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://gianse.github.io/" />
+    <meta property="og:title" content="Gian Pedro Rodrigues · Engenheiro de Software e Dados" />
     <meta
       property="og:description"
-      content="Construindo plataformas corporativas escaláveis, arquiteturas de dados e soluções de autenticação centralizada."
+      content="Pipelines de dados, data lakes abertos, pesquisa em IA e plataformas web. Veja projetos e currículo."
     />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image" content="https://gianse.github.io/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Gian Pedro Rodrigues, Engenheiro de Software e Dados" />
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Gian Pedro Rodrigues — Engenheiro de Software e Dados" />
+    <meta name="twitter:title" content="Gian Pedro Rodrigues · Engenheiro de Software e Dados" />
     <meta
       name="twitter:description"
-      content="Construindo plataformas corporativas escaláveis, arquiteturas de dados e soluções de autenticação centralizada."
+      content="Pipelines de dados, data lakes abertos, pesquisa em IA e plataformas web. Veja projetos e currículo."
     />
+    <meta name="twitter:image" content="https://gianse.github.io/og-image.jpg" />
 
     <!-- Anti-FOUC theme bootstrap: aplica o tema salvo antes do paint -->
     <script>

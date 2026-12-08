@@ -1,22 +1,23 @@
 ---
-role: "Engenharia da Computação"
-role_en: "Computer Engineering"
-organization: "UTFPR — Universidade Tecnológica Federal do Paraná"
+role: "Bacharelado em Engenharia da Computação"
+role_en: "B.Sc. in Computer Engineering"
+organization: "UTFPR (Universidade Tecnológica Federal do Paraná)"
 area: "Formação"
 area_en: "Education"
 startDate: "2022-08"
-current: true
+endDate: "2026-12"
+current: false
 order: 2
-description: "Formação em Engenharia da Computação com foco prático em sistemas, dados e arquitetura de software."
-description_en: "Computer Engineering degree with a practical focus on systems, data and software architecture."
+description: "Engenheiro da Computação pela UTFPR, com TCC em engenharia de dados e iniciação científica publicada."
+description_en: "Computer Engineer from UTFPR, with a data engineering thesis and published undergraduate research."
 highlights:
-  - "Fundamentos de sistemas, redes e arquitetura de computadores"
-  - "Projetos práticos paralelos ao curso que originaram a atuação em dados"
-  - "Representação do Brasil no CanSat Competition 2024 (LtSat UTFPR)"
+  - "TCC: MercadoTech, o emprego formal em tecnologia no Brasil com dados públicos da RAIS e do CAGED"
+  - "Iniciação científica em comunicação semântica com aprendizado federado, publicada no SBrT 2026 e no SICITE 2026"
+  - "Representação do Brasil na CanSat Competition 2024 (EUA) com o projeto LtSat"
 highlights_en:
-  - "Fundamentals of systems, networks and computer architecture"
-  - "Hands-on projects alongside coursework that led to working with data"
-  - "Represented Brazil at the CanSat Competition 2024 (LtSat UTFPR)"
+  - "Thesis: MercadoTech, formal tech employment in Brazil from public RAIS and CAGED data"
+  - "Undergraduate research on semantic communication with federated learning, published at SBrT 2026 and SICITE 2026"
+  - "Represented Brazil at the CanSat Competition 2024 (USA) with the LtSat project"
 body_en: |
   The theoretical foundation behind day-to-day architecture decisions.
 ---

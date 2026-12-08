@@ -31,19 +31,19 @@ function upsertCanonical(href: string) {
 }
 
 /**
- * Hook nativo de SEO — manipula <head> sem dependências externas.
+ * Hook nativo de SEO: manipula <head> sem dependências externas.
  * Mantém o bundle leve (favorece Lighthouse).
  */
 export function useSeo(options: SeoOptions = {}): void {
   const {
     title,
-    description = 'Construindo plataformas corporativas escaláveis, arquiteturas de dados e soluções de autenticação centralizada.',
-    image = `${SITE.url}/og-image.png`,
+    description = 'Pipelines de dados, data lakes abertos, pesquisa em IA e plataformas web. Veja projetos e currículo.',
+    image = `${SITE.url}/og-image.jpg`,
     path = '',
     type = 'website',
   } = options;
 
-  const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — ${SITE.title}`;
+  const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.title}`;
   const canonical = `${SITE.url}${path}`;
 
   useEffect(() => {

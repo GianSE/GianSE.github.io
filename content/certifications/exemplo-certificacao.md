@@ -6,5 +6,5 @@ credentialUrl: ""
 logo: "/uploads/cert-logo.png"
 ---
 
-Adicione suas certificações reais por aqui (arquivos .md nesta pasta) — este é apenas um
+Adicione suas certificações reais por aqui (arquivos .md nesta pasta). Este é só um
 exemplo para validar a coleção.

@@ -1,7 +1,7 @@
 ---
 role: "Técnico em Contabilidade"
 role_en: "Accounting Technician"
-organization: "ETEC — Escola Técnica Estadual"
+organization: "ETEC (Escola Técnica Estadual)"
 area: "Formação"
 area_en: "Education"
 startDate: "2015-01"

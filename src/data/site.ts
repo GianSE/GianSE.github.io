@@ -26,6 +26,7 @@ export const SITE = {
   githubUrl: 'https://github.com/gianSE',
   linkedinUrl: 'https://www.linkedin.com/in/gian-pedro-rodrigues-3b6a44259/',
   lattesUrl: 'https://lattes.cnpq.br/0590592176808842',
+  huggingFaceUser: 'Gianpedro',
   url: 'https://gianse.github.io',
 } as const;
 

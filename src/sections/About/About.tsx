@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion';
+import type { StatItem as StatItemData } from '@/types/content';
+import { useLiveStats } from '@/hooks/useLiveStats';
 import type { AboutContent } from '@/types/content';
 import { fadeInUp, slideInLeft, slideInRight, staggerContainer, viewportOnce } from '@/animations/variants';
 import { useCounter } from '@/hooks/useCounter';
@@ -13,16 +15,15 @@ const FALLBACK_EXPERTISE = [
 ];
 
 const FALLBACK_PARAGRAPHS = [
-  'Atuo no desenho e na construção de plataformas corporativas de ponta a ponta — da modelagem de dados à interface, passando por integração de sistemas, automação e segurança.',
+  'Atuo no desenho e na construção de plataformas corporativas de ponta a ponta, da modelagem de dados à interface, passando por integração de sistemas, automação e segurança.',
   'Tenho foco em arquiteturas escaláveis, pipelines de dados confiáveis e camadas analíticas que transformam dados brutos em decisão de negócio.',
   'Na frente de segurança, trabalho com autenticação centralizada (SSO), OAuth2 e OpenID Connect, garantindo acesso unificado e auditável.',
 ];
 
-const FALLBACK_STATS = [
-  { label: 'Projetos desenvolvidos', value: 24, suffix: '+' },
-  { label: 'Dashboards criados', value: 18, suffix: '+' },
-  { label: 'Sistemas integrados', value: 12, suffix: '' },
-  { label: 'Usuários impactados', value: 5000, suffix: '+' },
+// Usado só se content/about/index.md não tiver `stats`. Todos calculados (ver useLiveStats).
+const FALLBACK_STATS: StatItemData[] = [
+  { label: 'Datasets abertos', value: 0, auto: 'hfDatasets' },
+  { label: 'Publicações científicas', value: 0, auto: 'publications' },
 ];
 
 interface StatItemProps { value: number; suffix?: string; label: string; locale: 'pt' | 'en'; }
@@ -46,7 +47,7 @@ export function About({ about }: AboutProps) {
   const t = STRINGS[locale].about;
   const paragraphs = about?.paragraphs?.length ? about.paragraphs : FALLBACK_PARAGRAPHS;
   const expertise  = about?.expertise?.length  ? about.expertise  : FALLBACK_EXPERTISE;
-  const stats      = about?.stats?.length      ? about.stats      : FALLBACK_STATS;
+  const stats      = useLiveStats(about?.stats?.length ? about.stats : FALLBACK_STATS);
 
   return (
     <Section id="about" eyebrow={t.eyebrow} title={t.title}>

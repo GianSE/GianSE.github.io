@@ -5,7 +5,7 @@
  * front matter já foi feito em build-time pelo vite-plugin-content, então
  * aqui recebemos objetos prontos e apenas tipamos, ordenamos e expomos.
  *
- * Adicionar um novo arquivo .md em content/ é refletido automaticamente —
+ * Adicionar um novo arquivo .md em content/ é refletido automaticamente:
  * nenhum componente React precisa ser alterado.
  */
 import type {
@@ -119,7 +119,7 @@ export function getAbout(): AboutContent | undefined {
 }
 
 /* ---------------------------- Localização ------------------------------
- * Conteúdo é sempre autorado em pt (fonte). Campos `*_en` são opcionais —
+ * Conteúdo é sempre autorado em pt (fonte). Campos `*_en` são opcionais:
  * quando ausentes, cai de volta para o valor em pt automaticamente.
  * ------------------------------------------------------------------------ */
 

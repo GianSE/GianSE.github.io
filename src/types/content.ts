@@ -11,7 +11,7 @@ export interface ContentMeta {
   slug: string;
   /** corpo Markdown bruto (após o front matter) */
   body: string;
-  /** corpo Markdown em inglês (opcional — fallback é `body`) */
+  /** corpo Markdown em inglês (opcional: fallback é `body`) */
   body_en?: string;
 }
 
@@ -22,6 +22,8 @@ export interface ProjectLink {
   label: string;
   label_en?: string;
   url: string;
+  /** "publication" conta no número de publicações da seção Sobre */
+  type?: 'publication';
 }
 
 export interface Project extends ContentMeta {
@@ -116,11 +118,22 @@ export interface SkillCategory {
   items: SkillItem[];
 }
 
+/**
+ * Número calculado em vez de digitado:
+ * - months: meses desde o início da experiência `experience` (slug em content/experiences)
+ * - hfDatasets / hfDownloads: datasets públicos e downloads do último mês no Hugging Face (API, no navegador)
+ * - publications: links com `type: publication` nos projetos
+ */
+export type StatAuto = 'months' | 'hfDatasets' | 'hfDownloads' | 'publications';
+
 export interface StatItem {
   label: string;
   label_en?: string;
+  /** valor usado enquanto o automático não chega (ou se a API falhar) */
   value: number;
   suffix?: string;
+  auto?: StatAuto;
+  experience?: string;
 }
 
 export interface LanguageItem {
@@ -145,7 +158,7 @@ export interface AboutContent extends ContentMeta {
   expertise_en?: string[];
   stats: StatItem[];
   skills: SkillCategory[];
-  /** Campos específicos do currículo — deriva do mesmo "about", nunca diverge do portfólio */
+  /** Campos específicos do currículo: deriva do mesmo "about", nunca diverge do portfólio */
   cvSummary?: string;
   cvSummary_en?: string;
   cvObjective?: string;

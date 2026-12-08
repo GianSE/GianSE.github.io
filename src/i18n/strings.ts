@@ -1,7 +1,7 @@
 /**
  * Strings de UI estáticas (não vêm do CMS). Conteúdo editorial (projetos,
  * arquiteturas, experiências, about) é localizado via campos `_en` no
- * front matter — ver `localize*` em `content.service.ts`.
+ * front matter: ver `localize*` em `content.service.ts`.
  */
 import type { Locale } from '@/types/locale';
 
@@ -15,6 +15,18 @@ export const STRINGS = {
       architectures: 'Arquiteturas',
       timeline: 'Timeline',
       contact: 'Contato',
+    },
+    share: {
+      button: 'Compartilhar',
+      sharePortfolio: 'Compartilhar portfólio',
+      sendCv: 'Enviar currículo (PDF)',
+      copyPortfolio: 'Copiar link do portfólio',
+      copyCv: 'Copiar link do currículo',
+      copied: 'Link copiado!',
+      install: 'Instalar no celular',
+      iosHint: 'No iPhone, toque em Compartilhar e depois em Adicionar à Tela de Início.',
+      shareText: 'Portfólio de Gian Pedro Rodrigues, Engenheiro de Software e Dados',
+      cvText: 'Currículo de Gian Pedro Rodrigues',
     },
     navbar: {
       ariaNav: 'Navegação principal',
@@ -33,7 +45,7 @@ export const STRINGS = {
       title: 'Quem sou eu',
       expertiseTitle: 'Áreas de atuação',
       techFocusLabel: '// tech focus',
-      techFocus: ['Python · Polars · DuckDB', 'Data Lake · Docker · Prefect', 'CI/CD · Power Automate · MCP'],
+      techFocus: ['Python · DuckDB · Polars', 'Hugging Face · GitHub Actions', 'React · TypeScript · PyTorch'],
     },
     skills: {
       eyebrow: '// competências',
@@ -113,6 +125,18 @@ export const STRINGS = {
       timeline: 'Timeline',
       contact: 'Contact',
     },
+    share: {
+      button: 'Share',
+      sharePortfolio: 'Share portfolio',
+      sendCv: 'Send resume (PDF)',
+      copyPortfolio: 'Copy portfolio link',
+      copyCv: 'Copy resume link',
+      copied: 'Link copied!',
+      install: 'Install on your phone',
+      iosHint: 'On iPhone, tap Share and then Add to Home Screen.',
+      shareText: 'Portfolio of Gian Pedro Rodrigues, Software and Data Engineer',
+      cvText: 'Resume of Gian Pedro Rodrigues',
+    },
     navbar: {
       ariaNav: 'Main navigation',
       openMenu: 'Open menu',
@@ -130,7 +154,7 @@ export const STRINGS = {
       title: 'Who I am',
       expertiseTitle: 'Areas of expertise',
       techFocusLabel: '// tech focus',
-      techFocus: ['Python · Polars · DuckDB', 'Data Lake · Docker · Prefect', 'CI/CD · Power Automate · MCP'],
+      techFocus: ['Python · DuckDB · Polars', 'Hugging Face · GitHub Actions', 'React · TypeScript · PyTorch'],
     },
     skills: {
       eyebrow: '// skills',

@@ -7,7 +7,7 @@ import type { Plugin } from 'vite';
  * em módulos JS que exportam `{ ...frontmatter, body, slug }`.
  *
  * O parse acontece em build-time (Node), então o `js-yaml` NÃO é enviado ao
- * cliente — o bundle recebe apenas dados JSON já prontos. Consumido via
+ * cliente: o bundle recebe apenas dados JSON já prontos. Consumido via
  * `import.meta.glob` no content.service.
  */
 

@@ -1,5 +1,5 @@
 /**
- * Design Tokens — fonte única da verdade para cores, espaçamento,
+ * Design Tokens: fonte única da verdade para cores, espaçamento,
  * tipografia, sombras e motion. Consumido por todos os CSS Modules.
  *
  * Tema controlado por [data-theme="dark|light"] no <html>.

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 /**
  * Observa as seções pelos seus ids e retorna o id da seção ativa
- * (scroll-spy) usando IntersectionObserver — sem listeners de scroll caros.
+ * (scroll-spy) usando IntersectionObserver: sem listeners de scroll caros.
  */
 export function useScrollSpy(ids: string[], offset = 0.4): string {
   const [activeId, setActiveId] = useState<string>(ids[0] ?? '');

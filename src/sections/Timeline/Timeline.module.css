@@ -3,7 +3,7 @@
   padding-block: var(--space-4);
 }
 
-/* Linha central — absolutamente posicionada no eixo da coluna do meio */
+/* Linha central: absolutamente posicionada no eixo da coluna do meio */
 .line {
   position: absolute;
   left: 50%;

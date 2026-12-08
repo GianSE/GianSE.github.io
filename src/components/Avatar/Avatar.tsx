@@ -10,7 +10,7 @@ interface AvatarProps {
 
 /**
  * Avatar com anel gradiente. Se `src` faltar ou falhar ao carregar,
- * exibe um monograma — evita imagem quebrada antes do upload no CMS.
+ * exibe um monograma: evita imagem quebrada antes do upload no CMS.
  */
 export function Avatar({ src, alt, initials = 'GR' }: AvatarProps) {
   const [failed, setFailed] = useState(false);

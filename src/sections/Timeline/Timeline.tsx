@@ -67,7 +67,7 @@ export function Timeline() {
                   <div className={styles.cardMeta}>
                     <span className={styles.area}>{exp.area}</span>
                     <span className={styles.dates}>
-                      {formatMonthYear(exp.startDate, locale)} — {exp.current ? t.current : formatMonthYear(exp.endDate, locale)}
+                      {formatMonthYear(exp.startDate, locale)} - {exp.current ? t.current : formatMonthYear(exp.endDate, locale)}
                     </span>
                   </div>
                   <h3 className={styles.role}>{exp.role}</h3>

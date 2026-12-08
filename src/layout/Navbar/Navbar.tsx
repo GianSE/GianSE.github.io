@@ -9,6 +9,7 @@ import { STRINGS } from '@/i18n/strings';
 import { scrollToSection } from '@/utils/scroll';
 import { ThemeToggle } from '@/components/ThemeToggle/ThemeToggle';
 import { LocaleToggle } from '@/components/LocaleToggle/LocaleToggle';
+import { ShareMenu } from '@/components/ShareMenu/ShareMenu';
 import { Icon } from '@/components/Icon/Icon';
 import { Button } from '@/components/Button/Button';
 import styles from './Navbar.module.css';
@@ -78,6 +79,7 @@ export function Navbar() {
         </ul>
 
         <div className={styles.actions}>
+          <ShareMenu />
           <LocaleToggle />
           <ThemeToggle />
           <Button

@@ -160,7 +160,7 @@ p {
   html {
     /* color-scheme: dark (tokens.css) faz o navegador pintar de preto
        qualquer área da página sem conteúdo (ex.: margem do PDF) por
-       baixo do CSS normal — nem `background` com !important sobrepõe. */
+       baixo do CSS normal: nem `background` com !important sobrepõe. */
     color-scheme: light !important;
   }
   body,

@@ -22,10 +22,10 @@ function Entry({ exp, locale, current }: EntryProps) {
       <div className={styles.entryHead}>
         <span className={styles.entryTitle}>
           {exp.role}
-          <span className={styles.entryOrg}> — {exp.organization}</span>
+          <span className={styles.entryOrg}> | {exp.organization}</span>
         </span>
         <span className={styles.entryDate}>
-          {formatMonthYear(exp.startDate, locale)} – {exp.current ? current : formatMonthYear(exp.endDate, locale)}
+          {formatMonthYear(exp.startDate, locale)} - {exp.current ? current : formatMonthYear(exp.endDate, locale)}
         </span>
       </div>
       {exp.description && <p className={styles.entryDesc}>{exp.description}</p>}
@@ -91,7 +91,6 @@ export default function CurriculoPage() {
             <ContactItem icon="phone" href={`tel:${SITE.phone.replace(/[^\d+]/g, '')}`} label={SITE.phone} />
             <ContactItem icon="github" href={SITE.githubUrl} label="github.com/GianSE" external />
             <ContactItem icon="linkedin" href={SITE.linkedinUrl} label="linkedin.com/in/gian-pedro-rodrigues" external />
-            <ContactItem icon="academic" href={SITE.lattesUrl} label="lattes.cnpq.br/0590592176808842" external />
           </ul>
         </header>
 

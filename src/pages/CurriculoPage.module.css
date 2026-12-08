@@ -375,7 +375,7 @@
     font-size: 9pt;
   }
   .chip:not(:last-child)::after {
-    /* espaço normal some no fim da caixa gerada — usa nbsp, que não colapsa */
+    /* espaço normal some no fim da caixa gerada: usa nbsp, que não colapsa */
     content: ',\00A0';
   }
   .chips {

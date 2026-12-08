@@ -4,7 +4,7 @@ name: Deploy to GitHub Pages
 #
 # Também roda quando o workflow "Generate CV PDFs" termina: o commit dos
 # PDFs é feito com o GITHUB_TOKEN, e commits feitos com esse token NÃO
-# disparam outros workflows — sem esse gatilho, o PDF novo só iria pro ar
+# disparam outros workflows: sem esse gatilho, o PDF novo só iria pro ar
 # no próximo push manual.
 
 on:

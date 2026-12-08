@@ -1,6 +1,6 @@
 /**
  * Variants reutilizáveis do Framer Motion.
- * Centraliza a "linguagem de movimento" do site — discreta e elegante.
+ * Centraliza a "linguagem de movimento" do site: discreta e elegante.
  */
 import type { Variants } from 'framer-motion';
 

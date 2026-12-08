@@ -30,9 +30,11 @@ links:
   - label: "Artigo no SBrT 2026"
     label_en: "Paper at SBrT 2026"
     url: "https://doi.org/10.14209/sbrt.2026.1571299517"
+    type: publication
   - label: "Resumo no SICITE 2026"
     label_en: "Abstract at SICITE 2026"
     url: "https://www.even3.com.br/anais/sicite-2026/1745684-comunicacao-semantica-e-aprendizado-federado-na-borda--uma-arquitetura-baseada-em-autoencoders-para-redes-6g/"
+    type: publication
 cover: "/uploads/semantic-federated.webp"
 preview: "/uploads/semantic-federated-preview.webp"
 body_en: |
