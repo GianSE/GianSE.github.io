@@ -17,8 +17,7 @@ export const STRINGS = {
       contact: 'Contato',
     },
     navShort: {
-      hero: 'Início', about: 'Sobre', skills: 'Skills', projects: 'Projetos',
-      architectures: 'Arquit.', timeline: 'Trajetória', contact: 'Contato',
+      hero: 'Início', projects: 'Projetos', timeline: 'Trajetória', contact: 'Contato',
     },
     share: {
       button: 'Compartilhar',
@@ -162,8 +161,7 @@ export const STRINGS = {
       contact: 'Contact',
     },
     navShort: {
-      hero: 'Home', about: 'About', skills: 'Skills', projects: 'Projects',
-      architectures: 'Arch.', timeline: 'Timeline', contact: 'Contact',
+      hero: 'Home', projects: 'Projects', timeline: 'Timeline', contact: 'Contact',
     },
     share: {
       button: 'Share',

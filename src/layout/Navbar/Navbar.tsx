@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { NAV_LINKS, SITE } from '@/data/site';
 import { useScrollSpy } from '@/hooks/useScrollSpy';
@@ -15,15 +15,17 @@ import styles from './Navbar.module.css';
 
 const NAV_IDS = NAV_LINKS.map((l) => l.id);
 
-const NAV_ICONS: Record<string, IconName> = {
-  hero: 'home',
-  about: 'user',
-  skills: 'sparkles',
-  projects: 'folder',
-  architectures: 'layers',
-  timeline: 'clock',
-  contact: 'mail',
-};
+/**
+ * Atalhos do celular: só cinco, para não apertar. As seções sem atalho
+ * mantêm marcado o item anterior a elas (`covers`).
+ */
+const BOTTOM_ITEMS = [
+  { id: 'hero', icon: 'home', covers: ['hero', 'about', 'skills'] },
+  { id: 'projects', icon: 'folder', covers: ['projects', 'architectures'] },
+  { id: 'timeline', icon: 'clock', covers: ['timeline'] },
+  { id: 'cv', icon: 'download', covers: [] },
+  { id: 'contact', icon: 'mail', covers: ['contact'] },
+] as const satisfies readonly { id: string; icon: IconName; covers: readonly string[] }[];
 
 export function Navbar() {
   const scrolled = useScrolled(24);
@@ -106,18 +108,23 @@ export function Navbar() {
     {/* Celular: atalhos fixos embaixo, ao alcance do polegar. Fora do header,
         que tem transform e prenderia o position: fixed. */}
     <nav className={`no-print ${styles.bottomNav}`} aria-label={t.navbar.ariaNav}>
-      {NAV_LINKS.map((link) => {
-        const active = isHome && activeId === link.id;
-        return (
-          <button
-            key={link.id}
-            className={`${styles.bottomItem} ${active ? styles.bottomActive : ''}`}
-            onClick={() => go(link.id)}
-            aria-current={active ? 'true' : undefined}
-          >
-            <Icon name={NAV_ICONS[link.id]} size={20} />
-            <span>{t.navShort[link.id as keyof typeof t.navShort]}</span>
-          </button>
+      {BOTTOM_ITEMS.map(({ id, icon, covers }) => {
+        const active =
+          id === 'cv' ? isCvPage : isHome && (covers as readonly string[]).includes(activeId);
+        const props = {
+          className: `${styles.bottomItem} ${active ? styles.bottomActive : ''}`,
+          'aria-current': active ? ('true' as const) : undefined,
+        };
+        const content = (
+          <>
+            <Icon name={icon} size={20} />
+            <span>{id === 'cv' ? t.navbar.cv : t.navShort[id]}</span>
+          </>
+        );
+        return id === 'cv' ? (
+          <Link key={id} to={SITE.cvUrl} {...props}>{content}</Link>
+        ) : (
+          <button key={id} onClick={() => go(id)} {...props}>{content}</button>
         );
       })}
     </nav>
