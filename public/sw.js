@@ -5,7 +5,7 @@
  * - Demais arquivos: cache primeiro e atualiza em segundo plano. Os de /assets
  *   têm hash no nome, então nunca ficam velhos.
  */
-const CACHE = 'portfolio-v3';
+const CACHE = 'portfolio-v4';
 const PRECACHE = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/cv-pt.pdf', '/cv-en.pdf'];
 
 self.addEventListener('install', (event) => {

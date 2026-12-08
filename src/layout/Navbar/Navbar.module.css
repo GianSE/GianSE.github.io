@@ -33,11 +33,13 @@
 }
 
 .brandMark {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-glow);
+  width: 38px;
+  height: 38px;
 }
+/* logo vazada: clara no tema escuro, marinho no claro */
+.onLight { display: none; }
+:global([data-theme='light']) .onLight { display: block; }
+:global([data-theme='light']) .onDark { display: none; }
 
 .brandName {
   font-size: var(--fs-sm);
