@@ -7,7 +7,7 @@ import { STRINGS } from '@/i18n/strings';
 import { Icon, type IconName } from '@/components/Icon/Icon';
 import styles from './ShareMenu.module.css';
 
-const CV_PAGE_URL = `${SITE.url}/curriculo`;
+const CV_PAGE_URL = `${SITE.url}/curriculo?v=padrao`;
 
 async function copy(text: string): Promise<boolean> {
   try {

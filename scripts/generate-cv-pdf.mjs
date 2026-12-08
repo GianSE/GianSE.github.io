@@ -46,8 +46,9 @@ async function generatePdf(browser, baseUrl, locale) {
   }, locale);
 
   const page = await context.newPage();
-  await page.goto(`${baseUrl}/curriculo`, { waitUntil: 'networkidle' });
-  await page.waitForSelector('h1');
+  // versão de 1 página (content/cv/padrao.json); /curriculo puro é o completo
+  await page.goto(`${baseUrl}/curriculo?v=padrao`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('article[data-ready]');
 
   // Garante que as web fonts (Inter, JetBrains Mono via Google Fonts)
   // terminaram de carregar antes de tirar o PDF: sem isso, page.pdf()

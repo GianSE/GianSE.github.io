@@ -1,0 +1,74 @@
+{
+  "pt": {
+    "v": 1,
+    "lang": "pt",
+    "vaga": "Padrão (1 página)",
+    "summary": "Engenheiro da Computação pela UTFPR e Analista de Dados na Drogamais. Ajudei a levar a rede de nenhum processo automatizado a um Data Lake em tempo real, com arquitetura medalhão e Lambda, PostgreSQL servindo o BI e mais de 30 plataformas com acesso aos dados por usuário (RLS e SSO). Trabalho com Python, Polars, DuckDB, React e Node.js, além de machine learning e IA aplicada com Claude e MCP.",
+    "experience": [
+      {
+        "id": "drogamais",
+        "bullets": [
+          { "id": "drogamais.1", "text": "Automação de toda a coleta de dados, que antes era manual" },
+          { "id": "drogamais.2", "text": "Data Lake com arquitetura medalhão e Lambda, dados em tempo real e camada analítica em PostgreSQL servindo o BI" },
+          { "id": "drogamais.4", "text": "Mais de 30 plataformas em React e Node.js, da diretoria da rede ao cliente final, com dados filtrados por usuário (RLS)" },
+          { "id": "drogamais.5", "text": "SSO (Authentik) e servidores MCP com RLS: acesso seguro e governado" },
+          { "id": "drogamais.6", "text": "Ciência de dados, machine learning e OCR; IA aplicada com Claude" }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "utfpr",
+        "bullets": [
+          { "id": "utfpr.2", "text": "TCC em engenharia de dados (MercadoTech) e iniciação científica publicada no SBrT 2026 e no SICITE 2026" },
+          { "id": "utfpr.3", "text": "Representação do Brasil na CanSat Competition 2024 (EUA) com o projeto LtSat" }
+        ]
+      },
+      { "id": "etec", "bullets": [] }
+    ],
+    "projects": [{ "id": "mercadotech" }, { "id": "mercadobrasil" }, { "id": "semantic-federated" }],
+    "skills": [
+      { "name": "Dados", "items": ["Python", "SQL", "PostgreSQL", "Polars", "DuckDB", "Prefect", "Data Lake", "Arquitetura medalhão", "Arquitetura Lambda", "Power BI"] },
+      { "name": "Desenvolvimento", "items": ["React", "TypeScript", "Node.js", "FastAPI", "APIs REST"] },
+      { "name": "IA e Machine Learning", "items": ["Machine Learning", "OCR", "PyTorch", "Séries temporais", "Claude", "MCP"] },
+      { "name": "Infraestrutura e segurança", "items": ["Docker", "Linux", "GitHub Actions", "CI/CD", "Authentik (SSO)", "Governança de dados (RLS)"] }
+    ],
+    "languages": true
+  },
+  "en": {
+    "v": 1,
+    "lang": "en",
+    "vaga": "Default (1 page)",
+    "summary": "Computer Engineer from UTFPR and Data Analyst at Drogamais. I helped take the chain from zero automated processes to a real-time Data Lake, with medallion and Lambda architectures, PostgreSQL serving BI and more than 30 platforms with per-user data access (RLS and SSO). I work with Python, Polars, DuckDB, React and Node.js, plus machine learning and applied AI with Claude and MCP.",
+    "experience": [
+      {
+        "id": "drogamais",
+        "bullets": [
+          { "id": "drogamais.1", "text": "Automated all data collection, which used to be manual" },
+          { "id": "drogamais.2", "text": "Data Lake with medallion and Lambda architectures, real-time data and a PostgreSQL analytics layer serving BI" },
+          { "id": "drogamais.4", "text": "More than 30 React and Node.js platforms, from the chain's board to the end customer, with per-user data filtering (RLS)" },
+          { "id": "drogamais.5", "text": "SSO (Authentik) and MCP servers with RLS: secure, governed access" },
+          { "id": "drogamais.6", "text": "Data science, machine learning and OCR; applied AI with Claude" }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "utfpr",
+        "bullets": [
+          { "id": "utfpr.2", "text": "Data engineering thesis (MercadoTech) and undergraduate research published at SBrT 2026 and SICITE 2026" },
+          { "id": "utfpr.3", "text": "Represented Brazil at the CanSat Competition 2024 (USA) with the LtSat project" }
+        ]
+      },
+      { "id": "etec", "bullets": [] }
+    ],
+    "projects": [{ "id": "mercadotech" }, { "id": "mercadobrasil" }, { "id": "semantic-federated" }],
+    "skills": [
+      { "name": "Data", "items": ["Python", "SQL", "PostgreSQL", "Polars", "DuckDB", "Prefect", "Data Lake", "Medallion architecture", "Lambda architecture", "Power BI"] },
+      { "name": "Development", "items": ["React", "TypeScript", "Node.js", "FastAPI", "APIs REST"] },
+      { "name": "AI and Machine Learning", "items": ["Machine Learning", "OCR", "PyTorch", "Time series", "Claude", "MCP"] },
+      { "name": "Infrastructure and security", "items": ["Docker", "Linux", "GitHub Actions", "CI/CD", "Authentik (SSO)", "Data governance (RLS)"] }
+    ],
+    "languages": true
+  }
+}

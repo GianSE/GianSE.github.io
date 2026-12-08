@@ -1,51 +1,48 @@
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useSeo } from '@/hooks/useSeo';
 import { useLocale } from '@/hooks/useLocale';
 import { STRINGS } from '@/i18n/strings';
-import { SITE } from '@/data/site';
 import { formatMonthYear } from '@/utils/format';
-import {
-  getAbout,
-  getExperiences,
-  getFeaturedProjects,
-  localizeAbout,
-  localizeExperience,
-  localizeProject,
-} from '@/services/content.service';
-import type { Experience } from '@/types/content';
+import { buildMasterCv } from '@/cv/master';
+import { buildView, decodeSpec, encodeSpec, estimatePageFill, fullSpec } from '@/cv/spec';
+import type { CvSpec, Lang, ViewEntry } from '@/cv/types';
+import { CvBuilder } from '@/components/CvBuilder/CvBuilder';
 import { Icon, type IconName } from '@/components/Icon/Icon';
+import defaultSpecs from '../../content/cv/padrao.json';
 import styles from './CurriculoPage.module.css';
 
 /**
- * Currículo de 1 página, também usado para gerar o PDF (scripts/generate-cv-pdf.mjs).
+ * /curriculo: o currículo mestre (tudo o que já foi feito) e as versões
+ * montadas para cada vaga.
  *
- * Leitura por ATS e IA: o HTML segue a ordem de leitura (cabeçalho, coluna
- * principal, depois a lateral). A lateral só aparece à esquerda pelo CSS grid,
- * então o texto extraído do PDF sai na ordem certa. Nada de barras de nível,
- * texto em imagem ou informação só em ícone.
+ *   /curriculo            mestre completo
+ *   /curriculo?v=padrao   versão de 1 página (content/cv/padrao.json), a do PDF publicado
+ *   /curriculo?v=<código> versão montada (pelo painel "Montar" ou pelo MCP)
+ *
+ * Leitura por ATS e IA: uma coluna, texto real e nada posicionado por cima.
  */
 
-const MAX_PROJECTS = 3;
-const MAX_PROJECT_TECH = 4;
+const hostOf = (url: string) => url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
 
-const hostOf = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+interface EntryProps { entry: ViewEntry; lang: Lang; }
 
-interface EntryProps { exp: Experience; locale: 'pt' | 'en'; current: string; }
-
-function Entry({ exp, locale, current }: EntryProps) {
-  const bullets = exp.cvHighlights ?? exp.highlights;
+function Entry({ entry, lang }: EntryProps) {
   return (
     <div className={styles.entry}>
       <div className={styles.entryHead}>
-        <h3 className={styles.entryTitle}>{exp.role}</h3>
+        <span className={styles.entryTitle}>
+          {entry.role}
+          <span className={styles.entryOrg}> | {entry.organization}</span>
+        </span>
         <span className={styles.entryDate}>
-          {formatMonthYear(exp.startDate, locale)} - {exp.current ? current : formatMonthYear(exp.endDate, locale)}
+          {formatMonthYear(entry.start, lang)} - {entry.current ? STRINGS[lang].timeline.current : formatMonthYear(entry.end, lang)}
         </span>
       </div>
-      <p className={styles.entryOrg}>{exp.organization}</p>
-      {bullets.length > 0 && (
-        <ul className={styles.bullets}>
-          {bullets.map((h) => <li key={h}>{h}</li>)}
+      {entry.description && <p className={styles.entryDesc}>{entry.description}</p>}
+      {entry.bullets.length > 0 && (
+        <ul className={styles.entryHighlights}>
+          {entry.bullets.map((b) => <li key={b.id}>{b.text}</li>)}
         </ul>
       )}
     </div>
@@ -57,7 +54,7 @@ interface ContactItemProps { icon: IconName; href: string; label: string; extern
 function ContactItem({ icon, href, label, external }: ContactItemProps) {
   return (
     <li className={styles.contactItem}>
-      <Icon name={icon} size={13} className={styles.contactIcon} />
+      <Icon name={icon} size={14} className={styles.contactIcon} />
       <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
         {label}
       </a>
@@ -67,121 +64,211 @@ function ContactItem({ icon, href, label, external }: ContactItemProps) {
 
 export default function CurriculoPage() {
   const { locale } = useLocale();
-  const t = STRINGS[locale];
-  useSeo({ title: t.cv.seoTitle, path: '/curriculo' });
+  const ui = STRINGS[locale].cv;
+  useSeo({ title: ui.seoTitle, path: '/curriculo' });
 
-  const aboutRaw = getAbout();
-  const about = aboutRaw ? localizeAbout(aboutRaw, locale) : undefined;
+  const data = useMemo(() => buildMasterCv(), []);
+  const [params, setParams] = useSearchParams();
+  const code = params.get('v');
+  const isDefault = code === 'padrao';
 
-  // Filtra pelo campo em pt (estável independente do idioma) antes de localizar.
-  const allExperiences = getExperiences();
-  const education = allExperiences
-    .filter((e) => e.area === 'Formação')
-    .map((e) => localizeExperience(e, locale));
-  const workExperience = allExperiences
-    .filter((e) => e.area !== 'Formação')
-    .map((e) => localizeExperience(e, locale));
-  const projects = getFeaturedProjects()
-    .slice(0, MAX_PROJECTS)
-    .map((p) => localizeProject(p, locale));
+  // receita decodificada do link; guarda o código de origem para não piscar entre trocas
+  const [decoded, setDecoded] = useState<{ code: string; spec: CvSpec | null } | null>(null);
+  const [building, setBuilding] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!code || isDefault || decoded?.code === code) return;
+    let alive = true;
+    decodeSpec(code)
+      .then((spec) => alive && setDecoded({ code, spec }))
+      .catch(() => alive && setDecoded({ code, spec: null }));
+    return () => { alive = false; };
+  }, [code, isDefault, decoded]);
+
+  const spec: CvSpec | null = isDefault
+    ? (defaultSpecs[locale] as CvSpec)
+    : code && decoded?.code === code
+      ? decoded.spec
+      : null;
+  const loading = Boolean(code) && !isDefault && decoded?.code !== code;
+  const invalid = Boolean(code) && !isDefault && !loading && !spec;
+
+  const view = buildView(data, spec, locale);
+  const lang = view.lang;
+  const t = STRINGS[lang].cv; // títulos no idioma do currículo, não no da interface
+
+  const update = async (next: CvSpec) => {
+    const nextCode = await encodeSpec(next);
+    setDecoded({ code: nextCode, spec: next });
+    setParams({ v: nextCode }, { replace: true });
+  };
+
+  const editing = building && Boolean(spec) && !isDefault;
+
+  const toggleBuild = () => {
+    if (editing) {
+      setBuilding(false);
+      return;
+    }
+    // o painel edita uma cópia: parte da versão aberta ou do completo
+    if (!spec || isDefault) void update(spec ?? fullSpec(data, locale));
+    setBuilding(true);
+  };
+
+  const showFull = () => {
+    setBuilding(false);
+    setParams({}, { replace: true });
+  };
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.prompt(ui.copyLink, window.location.href);
+    }
+  };
+
+  const fileName = `Gian-Pedro-Rodrigues-Curriculo-${lang.toUpperCase()}`;
+  const printCv = () => {
+    // o nome sugerido pelo "Salvar como PDF" vem do título da aba
+    const title = document.title;
+    document.title = fileName;
+    window.print();
+    document.title = title;
+  };
+
+  const downloadLabel = (
+    <>
+      <Icon name="download" size={16} />
+      {ui.downloadPdf}
+    </>
+  );
 
   return (
     <div className={`container ${styles.page}`}>
-      <div className={`${styles.toolbar} no-print`}>
-        <Link to="/" className={styles.backLink}>{t.cv.backToPortfolio}</Link>
-        <a
-          href={`/cv-${locale}.pdf`}
-          download={`Gian-Pedro-Rodrigues-Curriculo-${locale.toUpperCase()}.pdf`}
-          className={styles.printBtn}
-        >
-          <Icon name="download" size={16} />
-          {t.cv.downloadPdf}
-        </a>
+      <div className={`${styles.toolbar} ${editing ? styles.wide : ''} no-print`}>
+        <Link to="/" className={styles.backLink}>{ui.backToPortfolio}</Link>
+        <div className={styles.actions}>
+          {code && <button type="button" className={styles.toolBtn} onClick={showFull}>{ui.fullVersion}</button>}
+          <button type="button" className={styles.toolBtn} aria-pressed={editing} onClick={toggleBuild}>
+            {editing ? ui.closeBuild : ui.build}
+          </button>
+          {code && (
+            <button type="button" className={styles.toolBtn} onClick={copyLink}>
+              {copied ? ui.linkCopied : ui.copyLink}
+            </button>
+          )}
+          {spec && !isDefault ? (
+            <button type="button" className={styles.printBtn} onClick={printCv}>{downloadLabel}</button>
+          ) : (
+            // sem montagem, baixa o PDF de 1 página já publicado
+            <a href={`/cv-${locale}.pdf`} download={`${fileName}.pdf`} className={styles.printBtn}>{downloadLabel}</a>
+          )}
+        </div>
       </div>
 
-      <article className={styles.sheet}>
-        <header className={styles.header}>
-          <h1 className={styles.name}>{SITE.name}</h1>
-          {about?.headline && <p className={styles.tagline}>{about.headline}</p>}
-          <ul className={styles.contacts}>
-            <ContactItem icon="mail" href={`mailto:${SITE.email}`} label={SITE.email} />
-            <ContactItem icon="phone" href={`tel:${SITE.phone.replace(/[^\d+]/g, '')}`} label={SITE.phone} />
-            <ContactItem icon="link" href={SITE.url} label={hostOf(SITE.url)} external />
-            <ContactItem icon="linkedin" href={SITE.linkedinUrl} label={hostOf(SITE.linkedinUrl).replace(/^www\./, '')} external />
-            <ContactItem icon="github" href={SITE.githubUrl} label={hostOf(SITE.githubUrl)} external />
-          </ul>
-        </header>
+      {spec && !isDefault && spec.vaga && (
+        <p className={`${styles.notice} ${editing ? styles.wide : ''} no-print`}>{ui.tailored}: <strong>{spec.vaga}</strong></p>
+      )}
+      {invalid && <p className={`${styles.notice} no-print`}>{ui.invalidLink}</p>}
 
-        <div className={styles.body}>
-          <div className={styles.main}>
-            {about?.cvSummary && (
-              <section className={styles.section}>
-                <h2>{t.cv.summary}</h2>
-                <p className={styles.text}>{about.cvSummary}</p>
-              </section>
-            )}
+      <div className={editing ? styles.layout : undefined}>
+        {/* data-ready: o gerador de PDF espera a receita aplicada */}
+        <article className={styles.sheet} data-ready={loading ? undefined : 'true'} lang={lang}>
+          <header className={styles.header}>
+            <h1 className={styles.name}>{view.person.name}</h1>
+            <p className={styles.tagline}>{view.headline}</p>
+            <ul className={styles.contacts}>
+              <ContactItem icon="mail" href={`mailto:${view.person.email}`} label={view.person.email} />
+              <ContactItem icon="phone" href={`tel:${view.person.phone.replace(/[^\d+]/g, '')}`} label={view.person.phone} />
+              <ContactItem icon="link" href={view.person.url} label={hostOf(view.person.url)} external />
+              <ContactItem icon="linkedin" href={view.person.linkedin} label="linkedin.com/in/gian-pedro-rodrigues" external />
+              <ContactItem icon="github" href={view.person.github} label="github.com/GianSE" external />
+            </ul>
+          </header>
 
-            {workExperience.length > 0 && (
-              <section className={styles.section}>
-                <h2>{t.cv.experience}</h2>
-                {workExperience.map((e) => <Entry key={e.slug} exp={e} locale={locale} current={t.timeline.current} />)}
-              </section>
-            )}
+          {view.summary && (
+            <section className={styles.section}>
+              <h2>{t.summary}</h2>
+              <p className={styles.text}>{view.summary}</p>
+            </section>
+          )}
 
-            {education.length > 0 && (
-              <section className={styles.section}>
-                <h2>{t.cv.education}</h2>
-                {education.map((e) => <Entry key={e.slug} exp={e} locale={locale} current={t.timeline.current} />)}
-              </section>
-            )}
+          {view.objective && (
+            <section className={styles.section}>
+              <h2>{t.objective}</h2>
+              <p className={styles.text}>{view.objective}</p>
+            </section>
+          )}
 
-            {projects.length > 0 && (
-              <section className={styles.section}>
-                <h2>{t.cv.projects}</h2>
-                <ul className={styles.projects}>
-                  {projects.map((p) => {
-                    const url = p.demo || p.github;
-                    return (
-                      <li key={p.slug}>
-                        <strong>{p.title}</strong>: {p.summary || p.description}
-                        <span className={styles.projectMeta}>
-                          {p.technologies.slice(0, MAX_PROJECT_TECH).join(', ')}
-                          {url && <> | <a href={url} target="_blank" rel="noopener noreferrer">{hostOf(url)}</a></>}
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            )}
-          </div>
+          {view.work.length > 0 && (
+            <section className={styles.section}>
+              <h2>{t.experience}</h2>
+              {view.work.map((e) => <Entry key={e.id} entry={e} lang={lang} />)}
+            </section>
+          )}
 
-          <aside className={styles.side}>
-            {about?.skills && about.skills.length > 0 && (
-              <section className={styles.section}>
-                <h2>{t.cv.skills}</h2>
-                {about.skills.map((cat) => (
-                  <div key={cat.name} className={styles.skillGroup}>
-                    <h3>{cat.name}</h3>
-                    <p>{cat.items.map((i) => i.name).join(', ')}</p>
-                  </div>
+          {view.education.length > 0 && (
+            <section className={styles.section}>
+              <h2>{t.education}</h2>
+              {view.education.map((e) => <Entry key={e.id} entry={e} lang={lang} />)}
+            </section>
+          )}
+
+          {view.projects.length > 0 && (
+            <section className={styles.section}>
+              <h2>{t.projects}</h2>
+              <ul className={styles.plainList}>
+                {view.projects.map((p) => (
+                  <li key={p.id}>
+                    <strong>{p.title}:</strong> {p.summary}
+                    {p.url && <> <a href={p.url} target="_blank" rel="noopener noreferrer" className={styles.inlineLink}>{hostOf(p.url)}</a></>}
+                    {p.bullets.length > 0 && (
+                      <ul className={styles.entryHighlights}>
+                        {p.bullets.map((b) => <li key={b.id}>{b.text}</li>)}
+                      </ul>
+                    )}
+                  </li>
                 ))}
-              </section>
-            )}
+              </ul>
+            </section>
+          )}
 
-            {about?.languages && about.languages.length > 0 && (
-              <section className={styles.section}>
-                <h2>{t.cv.languages}</h2>
-                <ul className={styles.languages}>
-                  {about.languages.map((l) => (
-                    <li key={l.name}><strong>{l.name}</strong>: {l.level}</li>
+          {view.skills.length > 0 && (
+            <section className={styles.section}>
+              <h2>{t.skills}</h2>
+              <ul className={styles.plainList}>
+                {view.skills.map((s) => (
+                  <li key={s.name}><strong>{s.name}:</strong> {s.items.join(', ')}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {view.languages.length > 0 && (
+            <section className={styles.section}>
+              <h2>{t.languages}</h2>
+              {view.languages.every((l) => l.level.length < 40) ? (
+                // níveis curtos (versões montadas): uma linha só
+                <p className={styles.text}>{view.languages.map((l) => `${l.name}: ${l.level}`).join(' | ')}</p>
+              ) : (
+                <ul className={styles.plainList}>
+                  {view.languages.map((l) => (
+                    <li key={l.name}><strong>{l.name}:</strong> {l.level}</li>
                   ))}
                 </ul>
-              </section>
-            )}
-          </aside>
-        </div>
-      </article>
+              )}
+            </section>
+          )}
+        </article>
+
+        {editing && spec && (
+          <CvBuilder data={data} spec={spec} uiLang={locale} pageFill={estimatePageFill(view)} onChange={update} />
+        )}
+      </div>
     </div>
   );
 }

@@ -7,7 +7,7 @@
   "author": "Gian Pedro Rodrigues <gianpedrodev@gmail.com>",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/build-cv-data.mjs && tsc -b && vite build",
     "preview": "vite preview",
     "lint": "tsc --noEmit",
     "generate-cv-pdf": "node scripts/generate-cv-pdf.mjs"

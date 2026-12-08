@@ -8,8 +8,56 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  max-width: 900px;
+  max-width: 760px;
   margin: 0 auto var(--space-6);
+}
+
+.wide {
+  max-width: 1140px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.toolBtn {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+}
+.toolBtn:hover,
+.toolBtn[aria-pressed='true'] {
+  color: var(--text);
+  border-color: var(--brand-2);
+}
+
+.notice {
+  max-width: 760px;
+  margin: calc(-1 * var(--space-3)) auto var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.notice.wide {
+  max-width: 1140px;
+}
+
+/* modo montar: folha + painel */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 760px) 360px;
+  justify-content: center;
+  gap: var(--space-5);
+  align-items: start;
+}
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: minmax(0, 760px); }
 }
 
 .backLink {
@@ -18,7 +66,9 @@
   color: var(--text-muted);
   transition: color var(--dur-fast) var(--ease-out);
 }
-.backLink:hover { color: var(--brand-3); }
+.backLink:hover {
+  color: var(--brand-3);
+}
 
 .printBtn {
   display: inline-flex;
@@ -33,15 +83,14 @@
   box-shadow: var(--shadow-glow);
   transition: transform var(--dur-fast) var(--ease-out);
 }
-.printBtn:hover { transform: translateY(-2px); }
+.printBtn:hover {
+  transform: translateY(-2px);
+}
 
-/* ===================== Folha ===================== */
 .sheet {
-  --cv-accent: var(--brand-2);
-  --cv-side-bg: var(--surface);
-  max-width: 900px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: var(--space-7);
+  padding: var(--space-8) var(--space-8) var(--space-9);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -49,78 +98,98 @@
 }
 
 /* ===================== Cabeçalho ===================== */
+/* Sem position nos blocos com texto: elementos posicionados são pintados numa
+   etapa separada e o texto sai fora de ordem no PDF (ruim para ATS e IA).
+   Por isso a barrinha do cabeçalho e as bolinhas são desenhadas sem position. */
 .header {
-  padding-bottom: var(--space-5);
-  margin-bottom: var(--space-6);
-  border-bottom: 2px solid var(--cv-accent);
+  --cv-bar: var(--gradient-brand);
+  text-align: center;
+  margin-bottom: var(--space-7);
+  border-bottom: 1px solid var(--border);
+}
+
+.header::after {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 3px;
+  /* -2px: a barra fica por cima da borda inferior do cabeçalho */
+  margin: var(--space-6) auto -2px;
+  border-radius: var(--radius-full);
+  background: var(--cv-bar);
 }
 
 .name {
   font-size: var(--fs-xl);
   font-weight: var(--fw-extrabold);
   letter-spacing: -0.02em;
-  line-height: 1.05;
 }
 
 .tagline {
-  margin-top: var(--space-1);
-  color: var(--cv-accent);
+  margin-top: var(--space-2);
+  color: var(--brand-3);
+  font-family: var(--font-mono);
   font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
 }
 
 .contacts {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1) var(--space-4);
-  margin-top: var(--space-3);
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-5);
 }
 
 .contactItem {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   font-size: var(--fs-xs);
   color: var(--text-muted);
 }
-.contactIcon { color: var(--cv-accent); flex-shrink: 0; }
-.contactItem a { color: inherit; }
-.contactItem a:hover { color: var(--brand-3); }
 
-/* ===================== Colunas ===================== */
-/* No HTML a coluna principal vem antes (ordem de leitura de ATS e IA);
-   o grid só desenha a lateral à esquerda. */
-.body {
-  display: grid;
-  grid-template-columns: 31% 1fr;
-  grid-template-areas: 'side main';
-  gap: var(--space-6);
-  align-items: start;
+.contactIcon {
+  color: var(--text-faint);
+  flex-shrink: 0;
 }
-.main { grid-area: main; min-width: 0; }
-.side {
-  grid-area: side;
-  min-width: 0;
-  padding: var(--space-5) var(--space-4);
-  background: var(--cv-side-bg);
-  border-radius: var(--radius-md);
+
+.contactItem a {
+  color: inherit;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.contactItem a:hover {
+  color: var(--brand-3);
 }
 
 /* ===================== Seções ===================== */
-.section { margin-bottom: var(--space-5); }
-.section:last-child { margin-bottom: 0; }
+.section {
+  margin-bottom: var(--space-7);
+}
+.section:last-child {
+  margin-bottom: 0;
+}
 
 .section h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--cv-accent);
-  padding-bottom: 4px;
-  margin-bottom: var(--space-3);
-  border-bottom: 1px solid var(--border);
+  letter-spacing: 0.08em;
+  color: var(--text);
+  margin-bottom: var(--space-4);
+}
+
+.section h2::before {
+  content: '';
+  width: 14px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-brand);
+  flex-shrink: 0;
 }
 
 .text {
@@ -129,112 +198,157 @@
   font-size: var(--fs-sm);
 }
 
-/* ===================== Experiência / formação ===================== */
-.entry { margin-bottom: var(--space-4); }
-.entry:last-child { margin-bottom: 0; }
+/* ===================== Entradas (formação/experiência) ===================== */
+.entry {
+  padding-left: var(--space-5);
+  border-left: 2px solid var(--border);
+  margin-bottom: var(--space-5);
+}
+.entry:last-child {
+  margin-bottom: 0;
+}
+
+.entry::before {
+  content: '';
+  float: left;
+  /* margem negativa maior que a largura: a bolinha sai para cima da linha
+     sem empurrar o texto */
+  margin: 6px 0 0 calc(-1 * var(--space-5) - 5px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+}
 
 .entryHead {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-1) var(--space-3);
 }
+
 .entryTitle {
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
+  flex: 1 1 260px;
+  min-width: 0;
+  font-weight: var(--fw-semibold);
   color: var(--text);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  font-size: var(--fs-sm);
 }
+
+.entryOrg {
+  font-weight: var(--fw-regular);
+  color: var(--text-muted);
+}
+
 .entryDate {
+  margin-left: auto;
   flex-shrink: 0;
+  font-family: var(--font-mono);
   font-size: var(--fs-xs);
   color: var(--text-faint);
   white-space: nowrap;
 }
-.entryOrg {
-  font-size: var(--fs-sm);
+
+.entryDesc {
+  margin-top: var(--space-2);
   color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
 }
 
-.bullets {
-  margin-top: var(--space-1);
-  padding-left: 1.1em;
-  list-style: disc;
+.entryHighlights {
+  margin-top: var(--space-2);
+  padding-left: var(--space-5);
   color: var(--text-muted);
   font-size: var(--fs-sm);
-  line-height: 1.45;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
-.bullets li::marker { color: var(--cv-accent); }
 
-/* ===================== Projetos ===================== */
-.projects {
-  list-style: none;
+/* ===================== Habilidades (chips) ===================== */
+.skillGroups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.skillGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.skillGroupLabel {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  padding: 3px var(--space-3);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.plainList {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   font-size: var(--fs-sm);
   color: var(--text-muted);
-  line-height: 1.45;
 }
-.projects strong { color: var(--text); }
-.projectMeta {
-  display: block;
-  font-size: var(--fs-xs);
-  color: var(--text-faint);
-}
-.projectMeta a { color: var(--cv-accent); }
-
-/* ===================== Lateral ===================== */
-.skillGroup { margin-bottom: var(--space-3); }
-.skillGroup:last-child { margin-bottom: 0; }
-.skillGroup h3 {
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
+.plainList strong {
   color: var(--text);
-  margin-bottom: 2px;
-}
-.skillGroup p {
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-  line-height: 1.5;
 }
 
-.languages {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
+.inlineLink {
+  color: var(--brand-3);
+  font-size: 0.92em;
+  white-space: nowrap;
 }
-.languages strong { color: var(--text); }
 
-@media (max-width: 720px) {
-  .sheet { padding: var(--space-6) var(--space-5); }
-  .body {
-    grid-template-columns: 1fr;
-    grid-template-areas: 'main' 'side';
+@media (max-width: 640px) {
+  .sheet {
+    padding: var(--space-6) var(--space-5);
   }
-  .entryHead { flex-direction: column; gap: 0; }
+  .entryHead {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .entryDate {
+    margin-left: 0;
+  }
 }
 
-/* ===================== Impressão / PDF (A4, 1 página) ===================== */
+/* ===================== Impressão / PDF ===================== */
 @page {
-  size: A4;
-  margin: 11mm 12mm;
+  margin: 16mm 14mm;
 }
 
 @media print {
-  .toolbar { display: none; }
-  .page { padding: 0; }
-
+  /* azul do currículo impresso: só em títulos e detalhes, o texto fica escuro */
+  .sheet { --cv-blue: #3f4fc4; }
+  .toolbar,
+  .notice {
+    display: none;
+  }
+  .layout {
+    display: block;
+  }
+  .page {
+    padding: 0;
+  }
   .sheet {
-    --cv-accent: #3f4fc4;
-    --cv-side-bg: #f1f3fb;
     max-width: 100%;
     padding: 0;
     margin: 0;
@@ -242,43 +356,112 @@
     border: none;
     border-radius: 0;
     box-shadow: none;
-    color: #1f2330;
   }
 
-  .header { padding-bottom: 9pt; margin-bottom: 14pt; }
-  .name { font-size: 25pt; color: #12141c; }
-  .tagline { font-size: 9.8pt; margin-top: 3pt; }
-  .contacts { gap: 3pt 14pt; margin-top: 7pt; }
-  .contactItem { font-size: 8.8pt; color: #333; }
+  .name {
+    font-size: 19pt;
+    color: #000;
+  }
+  .tagline {
+    font-size: 9.5pt;
+    color: var(--cv-blue);
+  }
+  .contacts {
+    gap: 4pt 14pt;
+    margin-top: 8pt;
+  }
+  .contactItem {
+    font-size: 8.5pt;
+    color: #333;
+  }
+  .contactIcon {
+    color: var(--cv-blue);
+  }
+  .header {
+    margin-bottom: 14pt;
+  }
+  .header::after {
+    background: var(--cv-blue);
+    margin-top: 10pt;
+  }
 
-  .body { gap: 16pt; grid-template-columns: 30% 1fr; }
-  .side { padding: 12pt 10pt; border-radius: 6pt; }
-
-  .section { margin-bottom: 14pt; }
+  .section {
+    margin-bottom: 14pt;
+  }
+  .section h2::before {
+    background: var(--cv-blue);
+  }
   .section h2 {
-    font-size: 9.6pt;
+    font-size: 9.5pt;
+    color: var(--cv-blue);
     margin-bottom: 7pt;
-    padding-bottom: 3pt;
-    border-bottom-color: #d5d9e8;
     break-after: avoid;
   }
+  .text {
+    font-size: 9.5pt;
+    color: #222;
+  }
 
-  .text { font-size: 9.5pt; color: #2a2e3a; line-height: 1.5; }
+  .entry {
+    margin-bottom: 9pt;
+    border-left-color: #ccc;
+  }
+  .entry::before {
+    background: var(--cv-blue);
+  }
+  .entryHighlights li::marker {
+    color: var(--cv-blue);
+  }
+  .inlineLink {
+    color: var(--cv-blue);
+    font-size: 8.5pt;
+  }
+  .entryTitle {
+    font-size: 9.5pt;
+    color: #000;
+  }
+  .entryOrg {
+    color: #333;
+  }
+  .entryDate {
+    font-size: 8.5pt;
+    color: #555;
+  }
+  .entryDesc,
+  .entryHighlights {
+    font-size: 9pt;
+    color: #222;
+  }
 
-  .entry { margin-bottom: 10pt; break-inside: avoid; }
-  .entryTitle { font-size: 9.5pt; color: #12141c; }
-  .entryDate { font-size: 8.7pt; color: #555; }
-  .entryOrg { font-size: 9.2pt; color: #444; }
-  .bullets { font-size: 9.2pt; color: #2a2e3a; line-height: 1.45; gap: 2pt; margin-top: 3pt; }
+  .skillGroupLabel {
+    font-size: 9pt;
+    color: #000;
+  }
+  .chip {
+    padding: 0;
+    border: none;
+    background: none;
+    color: #222;
+    font-size: 9pt;
+  }
+  .chip:not(:last-child)::after {
+    /* espaço normal some no fim da caixa gerada: usa nbsp, que não colapsa */
+    content: ',\00A0';
+  }
+  .chips {
+    gap: 0;
+  }
 
-  .projects { font-size: 9.2pt; color: #2a2e3a; gap: 6pt; line-height: 1.45; }
-  .projects strong { color: #12141c; }
-  .projectMeta { font-size: 8.3pt; color: #666; }
+  .plainList {
+    font-size: 9pt;
+    color: #222;
+  }
+  .plainList strong {
+    color: #000;
+  }
 
-  .skillGroup { margin-bottom: 9pt; }
-  .skillGroup h3 { font-size: 8.9pt; color: #12141c; margin-bottom: 2pt; }
-  .skillGroup p { font-size: 8.5pt; color: #2a2e3a; line-height: 1.5; }
-
-  .languages { font-size: 8.5pt; color: #2a2e3a; gap: 3pt; }
-  .languages strong { color: #12141c; }
+  .contacts a,
+  .entry {
+    page-break-inside: avoid;
+  }
 }

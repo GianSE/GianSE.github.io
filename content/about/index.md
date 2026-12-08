@@ -116,6 +116,8 @@ skills:
       - { name: "Event-Driven" }
 cvSummary: "Engenheiro da Computação pela UTFPR e Analista de Dados na Drogamais. Ajudei a levar a rede de nenhum processo automatizado a um Data Lake em tempo real, com arquitetura medalhão e Lambda, PostgreSQL servindo o BI e mais de 30 plataformas com acesso aos dados por usuário (RLS e SSO). Trabalho com Python, Polars, DuckDB, React e Node.js, além de machine learning e IA aplicada com Claude e MCP."
 cvSummary_en: "Computer Engineer from UTFPR and Data Analyst at Drogamais. I helped take the chain from zero automated processes to a real-time Data Lake, with medallion and Lambda architectures, PostgreSQL serving BI and more than 30 platforms with per-user data access (RLS and SSO). I work with Python, Polars, DuckDB, React and Node.js, plus machine learning and applied AI with Claude and MCP."
+cvObjective: "Atuar como Engenheiro de Dados, projetando arquiteturas de dados, pipelines orquestrados e acesso governado à informação, com IA aplicada ao negócio."
+cvObjective_en: "To work as a Data Engineer, designing data architectures, orchestrated pipelines and governed access to information, with AI applied to the business."
 languages:
   - name: "Português"
     name_en: "Portuguese"
@@ -123,8 +125,8 @@ languages:
     level_en: "Native"
   - name: "Inglês"
     name_en: "English"
-    level: "Intermediário (B1)"
-    level_en: "Intermediate (B1)"
+    level: "Intermediário (B1): leitura, escrita, escuta e conversação. Formação pelo CALEM (Centro Acadêmico de Línguas Estrangeiras Modernas) na UTFPR."
+    level_en: "Intermediate (B1): reading, writing, listening and speaking. Studied at CALEM (Center for Modern Foreign Languages) at UTFPR."
 ---
 
 Engenheiro da Computação pela UTFPR e Analista de Dados na Drogamais.

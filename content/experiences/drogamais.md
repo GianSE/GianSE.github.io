@@ -25,18 +25,6 @@ highlights_en:
   - "Single sign-on (SSO) via Authentik and MCP servers with RLS: each person in the company sees only the data they are allowed to, with governance"
   - "Data science, machine learning and OCR applied to the business"
   - "Claude in software development and data analysis"
-cvHighlights:
-  - "Automação de toda a coleta de dados, que antes era manual"
-  - "Data Lake com arquitetura medalhão e Lambda, dados em tempo real e camada analítica em PostgreSQL servindo o BI"
-  - "Mais de 30 plataformas em React e Node.js, da diretoria da rede ao cliente final, com dados filtrados por usuário (RLS)"
-  - "SSO (Authentik) e servidores MCP com RLS: acesso seguro e governado"
-  - "Ciência de dados, machine learning e OCR; IA aplicada com Claude"
-cvHighlights_en:
-  - "Automated all data collection, which used to be manual"
-  - "Data Lake with medallion and Lambda architectures, real-time data and a PostgreSQL analytics layer serving BI"
-  - "More than 30 React and Node.js platforms, from the chain's board to the end customer, with per-user data filtering (RLS)"
-  - "SSO (Authentik) and MCP servers with RLS: secure, governed access"
-  - "Data science, machine learning and OCR; applied AI with Claude"
 body_en: |
   From data collection to the platforms the whole chain uses every day.
 ---

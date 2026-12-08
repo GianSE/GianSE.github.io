@@ -159,7 +159,6 @@ export function localizeExperience(experience: Experience, locale: Locale): Expe
     area: experience.area_en || experience.area,
     description: experience.description_en || experience.description,
     highlights: experience.highlights_en?.length ? experience.highlights_en : experience.highlights,
-    cvHighlights: experience.cvHighlights_en ?? experience.cvHighlights,
   };
 }
 
@@ -179,6 +178,7 @@ export function localizeAbout(about: AboutContent, locale: Locale): AboutContent
       items: sk.items.map((i) => ({ ...i, name: i.name_en || i.name })),
     })),
     cvSummary: about.cvSummary_en || about.cvSummary,
+    cvObjective: about.cvObjective_en || about.cvObjective,
     languages: about.languages?.map((l) => ({
       ...l,
       name: l.name_en || l.name,

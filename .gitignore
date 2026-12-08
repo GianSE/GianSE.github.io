@@ -5,6 +5,9 @@ node_modules/
 dist/
 *.local
 
+# currículo mestre gerado a cada build (scripts/build-cv-data.mjs)
+public/cv-data.json
+
 # LaTeX build (scripts/generate-cv-pdf.mjs) — só o .pdf final em public/ é commitado
 .cv-build/
 

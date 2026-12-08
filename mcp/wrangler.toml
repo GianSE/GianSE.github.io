@@ -1,0 +1,8 @@
+# Servidor MCP do currículo. Publicar: npx wrangler deploy (dentro de mcp/)
+name = "curriculo-mcp"
+main = "src/index.ts"
+compatibility_date = "2026-06-01"
+workers_dev = true
+
+[vars]
+SITE_URL = "https://gianse.github.io"
