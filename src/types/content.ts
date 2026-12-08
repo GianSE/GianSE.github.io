@@ -83,6 +83,9 @@ export interface Experience extends ContentMeta {
   description_en?: string;
   highlights: string[];
   highlights_en?: string[];
+  /** versão curta dos destaques para o currículo de 1 página (cai para highlights se ausente) */
+  cvHighlights?: string[];
+  cvHighlights_en?: string[];
   order?: number;
   /** false = aparece só no currículo, não na Timeline pública do portfólio (default true) */
   showInTimeline?: boolean;
@@ -109,6 +112,7 @@ export interface Article extends ContentMeta {
 
 export interface SkillItem {
   name: string;
+  name_en?: string;
 }
 
 export interface SkillCategory {
@@ -161,7 +165,5 @@ export interface AboutContent extends ContentMeta {
   /** Campos específicos do currículo: deriva do mesmo "about", nunca diverge do portfólio */
   cvSummary?: string;
   cvSummary_en?: string;
-  cvObjective?: string;
-  cvObjective_en?: string;
   languages?: LanguageItem[];
 }

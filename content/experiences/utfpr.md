@@ -18,6 +18,12 @@ highlights_en:
   - "Thesis: MercadoTech, formal tech employment in Brazil from public RAIS and CAGED data, with time series forecasting"
   - "Undergraduate research on semantic communication with federated learning, published at SBrT 2026 and SICITE 2026"
   - "Represented Brazil at the CanSat Competition 2024 (USA) with the LtSat project"
+cvHighlights:
+  - "TCC em engenharia de dados (MercadoTech) e iniciação científica publicada no SBrT 2026 e no SICITE 2026"
+  - "Representação do Brasil na CanSat Competition 2024 (EUA) com o projeto LtSat"
+cvHighlights_en:
+  - "Data engineering thesis (MercadoTech) and undergraduate research published at SBrT 2026 and SICITE 2026"
+  - "Represented Brazil at the CanSat Competition 2024 (USA) with the LtSat project"
 body_en: |
   The theoretical foundation behind day-to-day architecture decisions.
 ---

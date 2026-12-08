@@ -67,10 +67,10 @@ skills:
       - { name: "Parquet" }
       - { name: "SQL" }
       - { name: "PostgreSQL (serving BI)" }
-      - { name: "Governança de dados (RLS)" }
+      - { name: "Governança de dados (RLS)", name_en: "Data governance (RLS)" }
       - { name: "Data Lake (MinIO, Hugging Face)" }
-      - { name: "Arquitetura medalhão" }
-      - { name: "Arquitetura Lambda" }
+      - { name: "Arquitetura medalhão", name_en: "Medallion architecture" }
+      - { name: "Arquitetura Lambda", name_en: "Lambda architecture" }
       - { name: "Prefect" }
       - { name: "Web Scraping" }
       - { name: "Power Automate" }
@@ -91,14 +91,14 @@ skills:
     name_en: "AI and Data Science"
     icon: "sparkles"
     items:
-      - { name: "Ciência de dados" }
+      - { name: "Ciência de dados", name_en: "Data science" }
       - { name: "Machine Learning" }
       - { name: "OCR" }
       - { name: "PyTorch" }
       - { name: "Autoencoders" }
-      - { name: "Aprendizado Federado" }
+      - { name: "Aprendizado Federado", name_en: "Federated learning" }
       - { name: "RAG (Gemini + pgvector)" }
-      - { name: "Séries temporais (SARIMA, Prophet)" }
+      - { name: "Séries temporais (SARIMA, Prophet)", name_en: "Time series (SARIMA, Prophet)" }
       - { name: "Claude" }
       - { name: "MCP" }
   - name: "Infraestrutura"
@@ -114,15 +114,17 @@ skills:
       - { name: "Cloudflare" }
       - { name: "GitHub Pages" }
       - { name: "Event-Driven" }
-cvSummary: "Engenheiro da Computação pela UTFPR e Analista de Dados na Drogamais, onde ajudei a sair de nenhum processo automatizado para um Data Lake com arquitetura medalhão orquestrada da ingestão à camada analítica em PostgreSQL, que serve o BI, e dados em tempo real (arquitetura Lambda). Desenvolvo sistemas corporativos com SSO via Authentik: mais de 30 plataformas em React e Node.js, usadas da diretoria da rede ao cliente final da farmácia, com dados filtrados por usuário via RLS, inclusive em servidores MCP. Experiência com ciência de dados, machine learning, OCR e previsões com séries temporais, e uso do Claude no desenvolvimento e na análise."
-cvSummary_en: "Computer Engineer from UTFPR and Data Analyst at Drogamais, where I helped go from zero automated processes to a Data Lake with a medallion architecture orchestrated from ingestion to a PostgreSQL analytics layer that serves BI, and real-time data (Lambda architecture). I build corporate systems with SSO via Authentik: more than 30 React and Node.js platforms, used from the chain's board of directors to the pharmacy's end customer, with data filtered per user via RLS, including in MCP servers. Experience with data science, machine learning, OCR and time series forecasting, and I use Claude in development and analysis."
-cvObjective: "Atuar como Engenheiro de Dados, projetando arquiteturas de dados, pipelines orquestrados e acesso governado à informação, com IA aplicada ao negócio."
-cvObjective_en: "To work as a Data Engineer, designing data architectures, orchestrated pipelines and governed access to information, with AI applied to the business."
+cvSummary: "Engenheiro da Computação pela UTFPR e Analista de Dados na Drogamais. Ajudei a levar a rede de nenhum processo automatizado a um Data Lake em tempo real, com arquitetura medalhão e Lambda, PostgreSQL servindo o BI e mais de 30 plataformas com acesso aos dados por usuário (RLS e SSO). Trabalho com Python, Polars, DuckDB, React e Node.js, além de machine learning e IA aplicada com Claude e MCP."
+cvSummary_en: "Computer Engineer from UTFPR and Data Analyst at Drogamais. I helped take the chain from zero automated processes to a real-time Data Lake, with medallion and Lambda architectures, PostgreSQL serving BI and more than 30 platforms with per-user data access (RLS and SSO). I work with Python, Polars, DuckDB, React and Node.js, plus machine learning and applied AI with Claude and MCP."
 languages:
+  - name: "Português"
+    name_en: "Portuguese"
+    level: "Nativo"
+    level_en: "Native"
   - name: "Inglês"
     name_en: "English"
-    level: "Intermediário (B1): leitura, escrita, escuta e conversação. Formação pelo CALEM (Centro Acadêmico de Línguas Estrangeiras Modernas) na UTFPR."
-    level_en: "Intermediate (B1): reading, writing, listening and speaking. Studied at CALEM (Center for Modern Foreign Languages) at UTFPR."
+    level: "Intermediário (B1)"
+    level_en: "Intermediate (B1)"
 ---
 
 Engenheiro da Computação pela UTFPR e Analista de Dados na Drogamais.
