@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { completions, execute, type Ctx, type Line, type Step } from './commands';
+import { completions, execute, snakeResult, SNAKE_GOAL, type Ctx, type Line, type Step } from './commands';
 
 const ctx = (over: Partial<Ctx> = {}): Omit<Ctx, 'args'> => ({
   locale: 'pt',
@@ -11,6 +11,7 @@ const ctx = (over: Partial<Ctx> = {}): Omit<Ctx, 'args'> => ({
   setLocale: vi.fn(),
   clear: vi.fn(),
   matrix: vi.fn(),
+  snake: vi.fn(),
   ...over,
 });
 
@@ -65,5 +66,14 @@ describe('GianOS', () => {
     expect(completions('theme l')).toEqual({ prefix: 'theme ', options: ['light'] });
     expect(completions('sudo h').options).toEqual(['hire gian']);
     expect(completions('projects merc').options.every((o) => o.startsWith('merc'))).toBe(true);
+  });
+
+  it('snake abre o jogo e o resultado conta o recorde', () => {
+    const c = ctx();
+    execute('snake', c).forEach((s) => 'run' in s && s.run());
+    expect(c.snake).toHaveBeenCalled();
+    const out = text(snakeResult(SNAKE_GOAL, true, 'pt'));
+    expect(out).toContain('Segmentation fault');
+    expect(out).toContain(`Pontos: ${SNAKE_GOAL}`);
   });
 });

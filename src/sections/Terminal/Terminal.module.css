@@ -103,6 +103,89 @@
 .warn { color: #e3b341; }
 .error { color: #ff7b72; }
 
+/* snake: ocupa o lugar da saída, com a mesma altura */
+.hiddenBody { display: none; }
+
+.game {
+  height: clamp(340px, 58vh, 480px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gameHud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+}
+
+.gameQuit {
+  font: inherit;
+  font-size: var(--fs-xs);
+  color: #c9d1d9;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-full);
+  padding: 0.3rem 0.8rem;
+  min-height: 32px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.touchHint { display: none; }
+@media (pointer: coarse) {
+  .keyHint { display: none; }
+  .touchHint { display: inline; }
+}
+
+.gameQuit:hover { border-color: var(--brand-3); color: var(--brand-3); }
+
+.board {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.probe {
+  position: absolute;
+  visibility: hidden;
+  font-size: 15px;
+  line-height: 1.12;
+  white-space: pre;
+}
+
+.grid {
+  font-size: 15px;
+  line-height: 1.12;
+  white-space: pre;
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  border-radius: 6px;
+  padding: 1px;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.cellEmpty { color: rgba(139, 148, 158, 0.28); }
+.cellBody { color: var(--brand-3); }
+.cellHead { color: #a5f3fc; }
+.cellDead { color: #ff7b72; font-weight: var(--fw-bold); }
+.cellFood { color: #0d1117; background: #e3b341; font-weight: var(--fw-bold); border-radius: 3px; }
+
+.gameStatus {
+  min-height: 1.7em;
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
 /* comandos sugeridos */
 .suggestions {
   max-width: 760px;
@@ -162,7 +245,8 @@
 }
 
 @media (max-width: 560px) {
-  .body { padding: var(--space-4); height: clamp(320px, 62vh, 460px); }
+  .body, .game { padding: var(--space-4); height: clamp(320px, 62vh, 460px); }
+  .grid, .probe { font-size: 13px; }
   .host, .path { display: none; }
   .title { margin-right: 0; }
   /* 16px evita o zoom automático do iPhone ao focar o campo */

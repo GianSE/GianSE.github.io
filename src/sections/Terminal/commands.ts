@@ -53,6 +53,7 @@ export interface Ctx {
   setLocale: (locale: Locale) => void;
   clear: () => void;
   matrix: () => void;
+  snake: () => void;
 }
 
 interface Command {
@@ -100,6 +101,9 @@ function progress(label: string, tone: Tone = 'accent', ms = 90): Step[] {
 
 /* ------------------------------- segredos ------------------------------- */
 
+/** pontos no snake que liberam o segredo */
+export const SNAKE_GOAL = 15;
+
 const SECRETS: Record<string, { pt: string; en: string }> = {
   hire: { pt: 'O que um recrutador digitaria se tivesse superpoderes?', en: 'What would a recruiter type with superpowers?' },
   rm: { pt: 'Todo dev já teve vontade de apagar tudo.', en: 'Every dev has wanted to delete everything once.' },
@@ -109,6 +113,7 @@ const SECRETS: Record<string, { pt: string; en: string }> = {
   hello: { pt: 'Seja educado e cumprimente.', en: 'Be polite and say hi.' },
   '42': { pt: 'A resposta para a vida, o universo e tudo mais.', en: 'The answer to life, the universe and everything.' },
   hack: { pt: 'Tente invadir o sistema.', en: 'Try to hack the system.' },
+  snake: { pt: `Faça ${SNAKE_GOAL} pontos no snake.`, en: `Score ${SNAKE_GOAL} points in snake.` },
 };
 const SECRET_KEY = 'gianos-secrets';
 
@@ -122,7 +127,7 @@ function readFound(): string[] {
 }
 
 /** Marca o segredo e devolve a linha de comemoração (vazia se já tinha achado). */
-function discover(ctx: Ctx, id: string): Step[] {
+function discover(ctx: { locale: Locale }, id: string): Step[] {
   const found = readFound();
   if (found.includes(id)) return [];
   found.push(id);
@@ -421,6 +426,16 @@ const COMMANDS: Command[] = [
     ],
   },
   {
+    name: 'snake',
+    aliases: ['cobrinha', 'game', 'jogo'],
+    desc: { pt: 'Jogo da cobrinha 🐍', en: 'Snake game 🐍' },
+    run: (ctx) => [
+      { text: tr(ctx, 'Carregando snake.exe...', 'Loading snake.exe...'), tone: 'muted' },
+      { wait: 300 },
+      { run: ctx.snake },
+    ],
+  },
+  {
     name: 'theme',
     aliases: ['tema'],
     desc: { pt: 'Troca o tema (theme dark | light)', en: 'Switch theme (theme dark | light)' },
@@ -712,4 +727,46 @@ export function completions(value: string): { prefix: string; options: string[] 
   const multi = opts.filter((o) => o.includes(' ') && o.startsWith(rest.toLowerCase()));
   if (multi.length) return { prefix: `${tokens[0]} `, options: multi };
   return { prefix, options: opts.filter((o) => o.startsWith(last.toLowerCase())) };
+}
+
+/* -------------------------------- snake -------------------------------- */
+
+const SNAKE_KEY = 'gianos-snake-best';
+
+export function readSnakeBest(): number {
+  try {
+    return Number(localStorage.getItem(SNAKE_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+/** Linhas que o terminal mostra quando o jogo acaba (e salva o recorde). */
+export function snakeResult(score: number, crashed: boolean, locale: Locale): Step[] {
+  const ctx = { locale };
+  const best = readSnakeBest();
+  const record = score > best;
+  if (record) {
+    try {
+      localStorage.setItem(SNAKE_KEY, String(score));
+    } catch {
+      /* sem storage */
+    }
+  }
+  return [
+    crashed
+      ? { text: 'Segmentation fault (core dumped)', tone: 'error' }
+      : { text: tr(ctx, 'snake encerrado.', 'snake exited.'), tone: 'muted' },
+    {
+      parts: [
+        { text: tr(ctx, 'Pontos: ', 'Score: '), tone: 'muted' },
+        { text: String(score), tone: 'bright' },
+        { text: tr(ctx, '  ·  Recorde: ', '  ·  Best: '), tone: 'muted' },
+        { text: String(Math.max(best, score)), tone: 'bright' },
+      ],
+    },
+    ...(record && score > 0 ? [{ text: tr(ctx, '★ Novo recorde!', '★ New record!'), tone: 'warn' as Tone }] : []),
+    ...(score >= SNAKE_GOAL ? discover(ctx, 'snake') : []),
+    { text: tr(ctx, 'Digite snake para jogar de novo.', 'Type snake to play again.'), tone: 'muted' },
+  ];
 }

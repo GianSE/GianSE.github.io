@@ -1,17 +1,20 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Section } from '@/components/Section/Section';
 import { fadeInUp, viewportOnce } from '@/animations/variants';
 import { useLocale } from '@/hooks/useLocale';
 import { useTheme } from '@/hooks/useTheme';
-import { completions, execute, type Line, type Step, type Tone } from './commands';
+import { completions, execute, snakeResult, type Line, type Step, type Tone } from './commands';
 import { Matrix } from './Matrix';
 import styles from './Terminal.module.css';
 
+// o jogo só é baixado quando alguém digita snake
+const Snake = lazy(() => import('./Snake'));
+
 type Entry = { id: number; cmd: string } | { id: number; line: Line };
 
-const SUGGESTIONS = ['help', 'neofetch', './career.sh', 'projects', 'coffee', 'sudo hire gian'];
+const SUGGESTIONS = ['help', 'neofetch', './career.sh', 'projects', 'snake', 'sudo hire gian'];
 const MAX_ENTRIES = 400;
 const TYPE_DELAY = 35; // ms por caractere quando o terminal digita sozinho
 
@@ -66,6 +69,7 @@ export function Terminal() {
   const [busy, setBusy] = useState(false);
   const [booted, setBooted] = useState(false);
   const [matrixOn, setMatrixOn] = useState(false);
+  const [gameOn, setGameOn] = useState(false);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -140,6 +144,7 @@ export function Terminal() {
           setLocale,
           clear,
           matrix: () => (reducedMotion() ? undefined : setMatrixOn(true)),
+          snake: () => setGameOn(true),
         }),
       );
       if (reducedMotion() && /^matrix\b/i.test(value)) {
@@ -269,6 +274,15 @@ export function Terminal() {
     inputRef.current?.focus({ preventScroll: true });
   };
 
+  const closeGame = useCallback(
+    (score: number, crashed: boolean) => {
+      setGameOn(false);
+      void play(snakeResult(score, crashed, locale));
+      inputRef.current?.focus({ preventScroll: true });
+    },
+    [locale, play],
+  );
+
   const closeMatrix = useCallback(() => {
     setMatrixOn(false);
     push({ line: { text: pt ? 'Você voltou para o mundo real.' : 'You are back in the real world.', tone: 'muted' } });
@@ -303,8 +317,14 @@ export function Terminal() {
           <span className={styles.title}>gian@gianos: ~ (bash)</span>
         </div>
 
+        {gameOn && (
+          <Suspense fallback={<div className={styles.game}><span className={styles.muted}>loading...</span></div>}>
+            <Snake locale={locale} onExit={closeGame} />
+          </Suspense>
+        )}
+
         {/* clique em qualquer lugar da janela leva ao prompt */}
-        <div ref={bodyRef} className={styles.body} onClick={focusInput}>
+        <div ref={bodyRef} className={`${styles.body} ${gameOn ? styles.hiddenBody : ''}`} onClick={focusInput}>
           <div role="log" aria-live="polite" aria-label={pt ? 'Saída do terminal' : 'Terminal output'}>
             {entries.map((entry) =>
               'cmd' in entry ? (
@@ -344,7 +364,7 @@ export function Terminal() {
       <div className={styles.suggestions}>
         <span className={styles.suggestLabel}>{pt ? 'Experimente:' : 'Try:'}</span>
         {SUGGESTIONS.map((cmd) => (
-          <button key={cmd} type="button" className={styles.chip} onClick={() => void typeAndRun(cmd)} disabled={busy}>
+          <button key={cmd} type="button" className={styles.chip} onClick={() => void typeAndRun(cmd)} disabled={busy || gameOn}>
             {cmd}
           </button>
         ))}
