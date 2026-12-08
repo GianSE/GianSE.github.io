@@ -24,7 +24,8 @@ export type IconName =
   | 'user'
   | 'folder'
   | 'clock'
-  | 'layers';
+  | 'layers'
+  | 'file';
 
 interface IconProps extends SVGProps<SVGSVGElement> {
   name: IconName;
@@ -32,6 +33,16 @@ interface IconProps extends SVGProps<SVGSVGElement> {
 }
 
 const PATHS: Record<IconName, JSX.Element> = {
+  file: (
+    <path
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z M14 3v5h5 M9 13h6 M9 17h6"
+    />
+  ),
   home: (
     <path
       fill="none"

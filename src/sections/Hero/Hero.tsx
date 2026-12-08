@@ -66,7 +66,7 @@ export function Hero({ about }: HeroProps) {
               <Icon name="arrow-right" size={16} />
             </Button>
             <Button as="a" href={SITE.cvUrl} variant="ghost">
-              <Icon name="download" size={16} />
+              <Icon name="file" size={16} />
               {t.viewCv}
             </Button>
           </motion.div>

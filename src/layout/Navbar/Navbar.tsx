@@ -24,7 +24,7 @@ const BOTTOM_ITEMS = [
   { id: 'projects', icon: 'folder', covers: ['projects', 'architectures'] },
   { id: 'timeline', icon: 'clock', covers: ['timeline'] },
   { id: 'contact', icon: 'mail', covers: ['contact'] },
-  { id: 'cv', icon: 'download', covers: [] },
+  { id: 'cv', icon: 'file', covers: [] },
 ] as const satisfies readonly { id: string; icon: IconName; covers: readonly string[] }[];
 
 export function Navbar() {
@@ -95,7 +95,7 @@ export function Navbar() {
               t.cv.backToPortfolio
             ) : (
               <>
-                <Icon name="download" size={16} />
+                <Icon name="file" size={16} />
                 {t.navbar.cv}
               </>
             )}

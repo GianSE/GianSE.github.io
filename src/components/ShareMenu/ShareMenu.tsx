@@ -84,7 +84,7 @@ export function ShareMenu() {
 
   const items: { key: string; icon: IconName; label: string; onClick: () => void }[] = [
     { key: 'share', icon: 'share', label: t.sharePortfolio, onClick: sharePortfolio },
-    { key: 'cv', icon: 'download', label: t.sendCv, onClick: sendCv },
+    { key: 'cv', icon: 'file', label: t.sendCv, onClick: sendCv },
     { key: 'portfolio', icon: 'link', label: t.copyPortfolio, onClick: () => copyLink('portfolio', SITE.url) },
     { key: 'cvlink', icon: 'link', label: t.copyCv, onClick: () => copyLink('cvlink', CV_PAGE_URL) },
   ];

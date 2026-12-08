@@ -64,7 +64,7 @@ export function Contact() {
             href={SITE.cvUrl}
             variant="secondary"
           >
-            <Icon name="download" size={16} />
+            <Icon name="file" size={16} />
             {t.cvButton}
           </Button>
         </motion.div>
