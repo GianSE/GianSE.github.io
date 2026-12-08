@@ -20,9 +20,9 @@ const NAV_IDS = NAV_LINKS.map((l) => l.id);
  * mantêm marcado o item anterior a elas (`covers`).
  */
 const BOTTOM_ITEMS = [
-  { id: 'hero', icon: 'home', covers: ['hero', 'about', 'skills'] },
+  { id: 'hero', icon: 'home', covers: ['hero', 'about'] },
   { id: 'projects', icon: 'folder', covers: ['projects', 'architectures'] },
-  { id: 'timeline', icon: 'clock', covers: ['timeline'] },
+  { id: 'timeline', icon: 'clock', covers: ['timeline', 'skills'] },
   { id: 'contact', icon: 'mail', covers: ['contact'] },
   { id: 'cv', icon: 'file', covers: [] },
 ] as const satisfies readonly { id: string; icon: IconName; covers: readonly string[] }[];

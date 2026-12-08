@@ -38,10 +38,10 @@ export const SITE = {
 const ALL_NAV_LINKS: NavLink[] = [
   { id: 'hero', label: 'Início' },
   { id: 'about', label: 'Sobre' },
-  { id: 'skills', label: 'Competências' },
   { id: 'projects', label: 'Projetos' },
   { id: 'architectures', label: 'Arquiteturas' },
   { id: 'timeline', label: 'Timeline' },
+  { id: 'skills', label: 'Competências' },
   { id: 'contact', label: 'Contato' },
 ];
 

@@ -20,10 +20,10 @@ export default function HomePage() {
     <>
       <Hero about={about} />
       <About about={about} />
-      <Skills about={about} />
       <Projects />
       <Architectures />
       <Timeline />
+      <Skills about={about} />
       <Terminal />
       <Contact />
     </>
