@@ -19,7 +19,7 @@ export default function ProjectDetailPage() {
   if (!projectRaw) return <Navigate to="/404" replace />;
 
   const project = localizeProject(projectRaw, locale);
-  const { title, category, description, technologies, highlights, cover, github, demo, date, body } = project;
+  const { title, category, description, technologies, highlights, cover, github, demo, links = [], date, body } = project;
   const categoryLabel = STRINGS[locale].projects.categories[category] ?? category;
 
   useSeo({ title, path: `/projetos/${slug}` });
@@ -61,6 +61,11 @@ export default function ProjectDetailPage() {
                 <Icon name="external" size={16} /> {t.demo}
               </Button>
             )}
+            {links.map((l) => (
+              <Button key={l.url} as="a" href={l.url} target="_blank" rel="noopener noreferrer" variant="secondary" size="sm">
+                <Icon name="external" size={16} /> {l.label}
+              </Button>
+            ))}
           </motion.div>
         </div>
       </div>

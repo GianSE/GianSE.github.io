@@ -58,6 +58,7 @@ skills:
       - { name: "DuckDB (OLAP)" }
       - { name: "Parquet + Hive" }
       - { name: "MinIO (Data Lake)" }
+      - { name: "Hugging Face (Data Lake)" }
       - { name: "Prefect" }
       - { name: "Web Scraping" }
       - { name: "Power Automate" }
@@ -78,6 +79,7 @@ skills:
     items:
       - { name: "Docker" }
       - { name: "CI/CD" }
+      - { name: "GitHub Actions" }
       - { name: "Linux" }
       - { name: "Nginx" }
       - { name: "Cloudflare" }

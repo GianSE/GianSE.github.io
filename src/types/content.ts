@@ -17,6 +17,13 @@ export interface ContentMeta {
 
 export type ProjectCategory = 'Full Stack' | 'Dados' | 'Pesquisa' | 'DevOps';
 
+/** Link extra de um projeto (dataset, artigo, anais...), além de github/demo. */
+export interface ProjectLink {
+  label: string;
+  label_en?: string;
+  url: string;
+}
+
 export interface Project extends ContentMeta {
   title: string;
   title_en?: string;
@@ -30,6 +37,7 @@ export interface Project extends ContentMeta {
   cover?: string;
   github?: string;
   demo?: string;
+  links?: ProjectLink[];
   date: string; // ISO
   order?: number;
 }

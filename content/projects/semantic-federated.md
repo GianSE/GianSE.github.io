@@ -5,8 +5,8 @@ category: "Pesquisa"
 featured: true
 order: 3
 date: "2025-05-01"
-description: "Iniciação Científica na UTFPR: autoencoders convolucionais treinados com Aprendizado Federado comprimem informação semântica em imagens com taxa de até 192× — economia de 99,48% de banda — mantendo acurácia competitiva. Resultou em artigo submetido ao IEEE."
-description_en: "Undergraduate research at UTFPR: convolutional autoencoders trained with Federated Learning compress semantic information in images at up to 192× — a 99.48% bandwidth saving — while keeping competitive accuracy. Resulted in a paper submitted to IEEE."
+description: "Iniciação Científica na UTFPR: autoencoders convolucionais treinados com Aprendizado Federado comprimem informação semântica em imagens com taxa de até 192× — economia de 99,48% de banda — mantendo acurácia competitiva. Publicado no SBrT 2026 e no SICITE 2026."
+description_en: "Undergraduate research at UTFPR: convolutional autoencoders trained with Federated Learning compress semantic information in images at up to 192× — a 99.48% bandwidth saving — while keeping competitive accuracy. Published at SBrT 2026 and SICITE 2026."
 technologies:
   - Python
   - PyTorch
@@ -17,18 +17,30 @@ technologies:
 highlights:
   - "Compressão semântica de 192× com perda de acurácia inferior a 10%"
   - "Implementação customizada de FedAvg com agregação ponderada de pesos"
-  - "Artigo submetido ao IEEE — coautoria com professor da UTFPR"
+  - "Artigo publicado no XLIV SBrT 2026 (DOI 10.14209/sbrt.2026.1571299517) e resumo no XXXI SICITE 2026"
 highlights_en:
   - "192× semantic compression with less than 10% accuracy loss"
   - "Custom FedAvg implementation with weighted parameter aggregation"
-  - "Paper submitted to IEEE — co-authored with a UTFPR professor"
+  - "Paper published at the XLIV SBrT 2026 (DOI 10.14209/sbrt.2026.1571299517) and abstract at the XXXI SICITE 2026"
 github: "https://github.com/GianSE/semantic-federeted"
 demo: ""
+links:
+  - label: "Artigo no SBrT 2026"
+    label_en: "Paper at SBrT 2026"
+    url: "https://doi.org/10.14209/sbrt.2026.1571299517"
+  - label: "Resumo no SICITE 2026"
+    label_en: "Abstract at SICITE 2026"
+    url: "https://www.even3.com.br/anais/sicite-2026/1745684-comunicacao-semantica-e-aprendizado-federado-na-borda--uma-arquitetura-baseada-em-autoencoders-para-redes-6g/"
 cover: "/uploads/semantic-federated.svg"
 body_en: |
   ## Context
 
-  Undergraduate research conducted at UTFPR's Electrical Engineering Department, co-authored with professor Herman L. dos Santos. The work resulted in a paper submitted to IEEE.
+  Undergraduate research (IC) conducted at UTFPR's Electrical Engineering Department, co-authored with professor Herman L. dos Santos.
+
+  ## Publications
+
+  - Rodrigues, G. P.; Santos, H. L. dos. "Comunicação Semântica e Aprendizado Federado: Uma Arquitetura baseada em Autoencoders para Redes 6G". XLIV Brazilian Symposium on Telecommunications and Signal Processing (SBrT 2026). DOI: 10.14209/sbrt.2026.1571299517
+  - Rodrigues, G. P.; Santos, H. L. dos. "Comunicação Semântica e Aprendizado Federado na Borda: Uma Arquitetura baseada em Autoencoders para Redes 6G". Proceedings of the XXXI UTFPR Scientific and Technological Initiation Seminar (SICITE 2026), Cornélio Procópio. ISBN 978-65-272-2777-9
 
   ## The problem
 
@@ -67,7 +79,12 @@ body_en: |
 
 ## Contexto
 
-Iniciação Científica desenvolvida no Departamento de Engenharia Elétrica da UTFPR em coautoria com o professor Herman L. dos Santos. O trabalho resultou em artigo submetido ao IEEE.
+Iniciação Científica desenvolvida no Departamento de Engenharia Elétrica da UTFPR em coautoria com o professor Herman L. dos Santos.
+
+## Publicações
+
+- Rodrigues, G. P.; Santos, H. L. dos. "Comunicação Semântica e Aprendizado Federado: Uma Arquitetura baseada em Autoencoders para Redes 6G". XLIV Simpósio Brasileiro de Telecomunicações e Processamento de Sinais (SBrT 2026). DOI: 10.14209/sbrt.2026.1571299517
+- Rodrigues, G. P.; Santos, H. L. dos. "Comunicação Semântica e Aprendizado Federado na Borda: Uma Arquitetura baseada em Autoencoders para Redes 6G". Anais do XXXI Seminário de Iniciação Científica e Tecnológica da UTFPR (SICITE 2026), Cornélio Procópio. ISBN 978-65-272-2777-9
 
 ## O problema
 

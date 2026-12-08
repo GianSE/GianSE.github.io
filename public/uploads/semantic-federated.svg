@@ -35,6 +35,6 @@
     <circle cx="430" cy="330" r="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.4)"/>
   </g>
 
-  <text x="56" y="380" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="16" letter-spacing="1.5" fill="#6b7280">PYTORCH · FEDAVG · AUTOENCODERS · IEEE</text>
+  <text x="56" y="380" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="16" letter-spacing="1.5" fill="#6b7280">PYTORCH · FEDAVG · AUTOENCODERS · SBRT 2026</text>
   <text x="56" y="404" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#f2f4f8">Comunicação Semântica com Aprendizado Federado</text>
 </svg>

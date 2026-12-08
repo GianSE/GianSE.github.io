@@ -3,7 +3,7 @@ title: "Tutoria Tech — Meninas Digitais UTFPR"
 title_en: "Tutoria Tech — Meninas Digitais UTFPR"
 category: "Full Stack"
 featured: true
-order: 2
+order: 4
 date: "2025-06-01"
 description: "Plataforma de gestão de mentoria para o projeto de extensão Meninas Digitais da UTFPR, com sistema de acompanhamento de alunas, controle de acesso por papéis e a Rose — assistente IA com RAG sobre documentos e URLs."
 description_en: "Mentorship management platform for UTFPR's Meninas Digitais outreach program, with student progress tracking, role-based access control, and Rose — an AI assistant with RAG over documents and URLs."
