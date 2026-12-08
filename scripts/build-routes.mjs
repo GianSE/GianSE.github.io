@@ -6,6 +6,7 @@
  */
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { llmsText } from './llms.mjs';
 
 const SITE = 'https://gianse.github.io';
 const data = JSON.parse(await readFile('public/cv-data.json', 'utf8'));
@@ -61,4 +62,7 @@ await writeFile(
     .join('\n')}\n</urlset>\n`,
   'utf8',
 );
+await writeFile('dist/llms.txt', llmsText(data, 'pt'), 'utf8');
+await writeFile('dist/llms-en.txt', llmsText(data, 'en'), 'utf8');
+console.log('✓ llms.txt e llms-en.txt');
 console.log(`✓ ${routes.length} páginas estáticas e sitemap.xml`);

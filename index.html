@@ -30,6 +30,8 @@
     />
     <meta name="author" content="Gian Pedro Rodrigues" />
     <link rel="canonical" href="https://gianse.github.io/" />
+    <!-- versão em texto para assistentes de IA -->
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Texto para IA" />
 
     <!-- Prévia do link (WhatsApp, LinkedIn etc. não rodam JS: precisa estar no HTML) -->
     <meta property="og:type" content="website" />
@@ -67,6 +69,11 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- leitores sem JavaScript (muitos robôs de IA) -->
+    <noscript>
+      <h1>Gian Pedro Rodrigues · Engenheiro de Software e Dados</h1>
+      <p><a href="/llms.txt">Portfólio completo em texto</a> · <a href="/llms-en.txt">English</a></p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

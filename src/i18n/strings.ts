@@ -103,6 +103,7 @@ export const STRINGS = {
       ariaNav: 'Rodapé',
       rights: 'Todos os direitos reservados.',
       builtWith: 'Construído com React, TypeScript & Vite',
+      forAi: 'Versão para IA (llms.txt)',
     },
     notFound: {
       title: 'Esta rota não foi encontrada',
@@ -243,6 +244,7 @@ export const STRINGS = {
       ariaNav: 'Footer',
       rights: 'All rights reserved.',
       builtWith: 'Built with React, TypeScript & Vite',
+      forAi: 'Version for AI (llms.txt)',
     },
     notFound: {
       title: 'This route was not found',

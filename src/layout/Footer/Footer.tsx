@@ -49,6 +49,9 @@ export function Footer() {
 
       <div className={`container ${styles.bottom}`}>
         <span>© {year} Gian Pedro Rodrigues. {t.footer.rights}</span>
+        <a href={locale === 'en' ? '/llms-en.txt' : '/llms.txt'} target="_blank" rel="noopener" className={styles.built}>
+          {t.footer.forAi}
+        </a>
         <span className={styles.built}>{t.footer.builtWith}</span>
       </div>
     </footer>
