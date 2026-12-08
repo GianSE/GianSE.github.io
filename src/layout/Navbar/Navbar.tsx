@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { NAV_LINKS, SITE } from '@/data/site';
 import { useScrollSpy } from '@/hooks/useScrollSpy';
 import { useScrolled } from '@/hooks/useScrolled';
@@ -10,11 +9,21 @@ import { scrollToSection } from '@/utils/scroll';
 import { ThemeToggle } from '@/components/ThemeToggle/ThemeToggle';
 import { LocaleToggle } from '@/components/LocaleToggle/LocaleToggle';
 import { ShareMenu } from '@/components/ShareMenu/ShareMenu';
-import { Icon } from '@/components/Icon/Icon';
+import { Icon, type IconName } from '@/components/Icon/Icon';
 import { Button } from '@/components/Button/Button';
 import styles from './Navbar.module.css';
 
 const NAV_IDS = NAV_LINKS.map((l) => l.id);
+
+const NAV_ICONS: Record<string, IconName> = {
+  hero: 'home',
+  about: 'user',
+  skills: 'sparkles',
+  projects: 'folder',
+  architectures: 'layers',
+  timeline: 'clock',
+  contact: 'mail',
+};
 
 export function Navbar() {
   const scrolled = useScrolled(24);
@@ -23,20 +32,10 @@ export function Navbar() {
   const isHome = pathname === '/';
   const isCvPage = pathname === '/curriculo';
   const activeId = useScrollSpy(isHome ? NAV_IDS : []);
-  const [menuOpen, setMenuOpen] = useState(false);
   const { locale } = useLocale();
   const t = STRINGS[locale];
 
-  // Trava o scroll do body quando o menu mobile está aberto.
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [menuOpen]);
-
   const go = (id: string) => {
-    setMenuOpen(false);
     if (isHome) {
       scrollToSection(id);
       history.replaceState(null, '', id === 'hero' ? '/' : `/#${id}`);
@@ -48,6 +47,7 @@ export function Navbar() {
   };
 
   return (
+    <>
     <motion.header
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -55,10 +55,10 @@ export function Navbar() {
       className={['no-print', styles.header, scrolled ? styles.scrolled : ''].join(' ')}
     >
       <nav className={`container ${styles.nav}`} aria-label={t.navbar.ariaNav}>
-        <button className={styles.brand} onClick={() => go('hero')}>
-          <img src="/logo-dark.png" alt="" width={38} height={38} className={`${styles.brandMark} ${styles.onDark}`} />
-          <img src="/logo-light.png" alt="" width={38} height={38} className={`${styles.brandMark} ${styles.onLight}`} />
-          <span className={styles.brandName}>Gian Pedro Rodrigues</span>
+        <button className={styles.brand} onClick={() => go('hero')} aria-label="Gian Pedro Rodrigues">
+          <img src="/logo-dark.png" alt="" width={42} height={42} className={`${styles.brandMark} ${styles.onDark}`} />
+          <img src="/logo-light.png" alt="" width={42} height={42} className={`${styles.brandMark} ${styles.onLight}`} />
+          <span className={styles.brandName}>Gian</span>
         </button>
 
         {/* Desktop */}
@@ -98,45 +98,29 @@ export function Navbar() {
               </>
             )}
           </Button>
-          <button
-            className={styles.menuBtn}
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label={menuOpen ? t.navbar.closeMenu : t.navbar.openMenu}
-            aria-expanded={menuOpen}
-          >
-            <Icon name={menuOpen ? 'close' : 'menu'} size={22} />
-          </button>
         </div>
       </nav>
 
-      {/* Mobile drawer */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            className={styles.mobile}
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <ul className={styles.mobileLinks} role="list">
-              {NAV_LINKS.map((link) => (
-                <li key={link.id}>
-                  <button
-                    className={[
-                      styles.mobileLink,
-                      isHome && activeId === link.id ? styles.linkActive : '',
-                    ].join(' ')}
-                    onClick={() => go(link.id)}
-                  >
-                    {t.nav[link.id as keyof typeof t.nav]}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </motion.header>
+
+    {/* Celular: atalhos fixos embaixo, ao alcance do polegar. Fora do header,
+        que tem transform e prenderia o position: fixed. */}
+    <nav className={`no-print ${styles.bottomNav}`} aria-label={t.navbar.ariaNav}>
+      {NAV_LINKS.map((link) => {
+        const active = isHome && activeId === link.id;
+        return (
+          <button
+            key={link.id}
+            className={`${styles.bottomItem} ${active ? styles.bottomActive : ''}`}
+            onClick={() => go(link.id)}
+            aria-current={active ? 'true' : undefined}
+          >
+            <Icon name={NAV_ICONS[link.id]} size={20} />
+            <span>{t.navShort[link.id as keyof typeof t.navShort]}</span>
+          </button>
+        );
+      })}
+    </nav>
+    </>
   );
 }

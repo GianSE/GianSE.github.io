@@ -174,3 +174,11 @@ p {
     display: none !important;
   }
 }
+
+/* celular: a barra de atalhos fica fixa embaixo */
+@media (max-width: 880px) {
+  body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+}
+
+/* animações que entram pela lateral não podem alargar a página no celular */
+main { overflow-x: clip; }

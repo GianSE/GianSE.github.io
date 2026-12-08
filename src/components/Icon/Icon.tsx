@@ -19,7 +19,12 @@ export type IconName =
   | 'database'
   | 'server'
   | 'shield'
-  | 'phone';
+  | 'phone'
+  | 'home'
+  | 'user'
+  | 'folder'
+  | 'clock'
+  | 'layers';
 
 interface IconProps extends SVGProps<SVGSVGElement> {
   name: IconName;
@@ -27,6 +32,56 @@ interface IconProps extends SVGProps<SVGSVGElement> {
 }
 
 const PATHS: Record<IconName, JSX.Element> = {
+  home: (
+    <path
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M3 11l9-8 9 8 M5 9.5V21h5v-6h4v6h5V9.5"
+    />
+  ),
+  user: (
+    <path
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z M4 21a8 8 0 0 1 16 0"
+    />
+  ),
+  folder: (
+    <path
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"
+    />
+  ),
+  clock: (
+    <path
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M12 7v5l3 2"
+    />
+  ),
+  layers: (
+    <path
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M12 3 2 8l10 5 10-5-10-5Z M2 13l10 5 10-5"
+    />
+  ),
   github: (
     <path
       fill="currentColor"

@@ -28,6 +28,12 @@ export const SITE = {
   lattesUrl: 'https://lattes.cnpq.br/0590592176808842',
   huggingFaceUser: 'Gianpedro',
   url: 'https://gianse.github.io',
+  /**
+   * Chave do Web3Forms (web3forms.com) para o botão "Enviar" do contato.
+   * É feita para ficar no site: só permite mandar mensagem para o e-mail dono dela.
+   * Vazia = o botão não aparece.
+   */
+  web3formsKey: '' as string,
 } as const;
 
 const ALL_NAV_LINKS: NavLink[] = [

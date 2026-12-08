@@ -16,6 +16,10 @@ export function MessageForm() {
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('');
+  const [email, setEmail] = useState('');
+  const [sending, setSending] = useState(false);
+  const [trap, setTrap] = useState(''); // campo escondido: só robô preenche
+  const direct = Boolean(SITE.web3formsKey);
 
   const body = [message.trim(), name.trim() && `${t.from} ${name.trim()}.`].filter(Boolean).join('\n\n');
   const subject = name.trim() ? `${t.subject}: ${name.trim()}` : t.subject;
@@ -39,12 +43,47 @@ export function MessageForm() {
     open(SITE.linkedinUrl);
   };
 
+  const sendDirect = async () => {
+    if (sending || trap) return;
+    if (!message.trim()) return setStatus(t.needMessage);
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) return setStatus(t.needEmail);
+    setSending(true);
+    setStatus(t.sending);
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: SITE.web3formsKey,
+          subject,
+          name: name.trim() || email.trim(),
+          email: email.trim(),
+          message: message.trim(),
+        }),
+      });
+      const data = (await res.json()) as { success?: boolean };
+      if (!data.success) throw new Error('envio recusado');
+      setMessage('');
+      setStatus(t.sent);
+    } catch {
+      setStatus(t.sendError);
+    } finally {
+      setSending(false);
+    }
+  };
+
   return (
-    <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
+    <form className={styles.form} onSubmit={(e) => { e.preventDefault(); if (direct) void sendDirect(); }}>
       <label className={styles.field}>
         {t.nameLabel}
         <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={80} />
       </label>
+      {direct && (
+        <label className={styles.field}>
+          {t.emailLabel}
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" maxLength={120} />
+        </label>
+      )}
       <label className={styles.field}>
         {t.messageLabel}
         <textarea
@@ -56,11 +95,20 @@ export function MessageForm() {
         />
       </label>
 
-      <span className={styles.sendLabel}>{t.sendWith}</span>
+      {direct && (
+        <>
+          <input type="text" value={trap} onChange={(e) => setTrap(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
+          <button type="submit" className={`${styles.sendBtn} ${styles.primary}`} disabled={sending}>
+            <Icon name="mail" size={16} /> {t.sendNow}
+          </button>
+        </>
+      )}
+
+      <span className={styles.sendLabel}>{direct ? t.orSendWith : t.sendWith}</span>
       <div className={styles.send}>
         <button
           type="button"
-          className={`${styles.sendBtn} ${styles.primary}`}
+          className={`${styles.sendBtn} ${direct ? '' : styles.primary}`}
           onClick={() => send(() => open(`https://mail.google.com/mail/?view=cm&fs=1&to=${q(SITE.email)}&su=${q(subject)}&body=${q(body)}`))}
         >
           <Icon name="mail" size={16} /> Gmail

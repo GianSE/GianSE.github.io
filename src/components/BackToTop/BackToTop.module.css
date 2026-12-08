@@ -20,3 +20,7 @@
 .btn:hover {
   color: var(--brand-3);
 }
+
+@media (max-width: 880px) {
+  .btn { bottom: calc(72px + env(safe-area-inset-bottom)); }
+}

@@ -1,35 +1,40 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Observa as seções pelos seus ids e retorna o id da seção ativa
- * (scroll-spy) usando IntersectionObserver: sem listeners de scroll caros.
+ * Retorna o id da seção ativa: a última cujo topo já passou de ~40% da tela.
+ * Os elementos são procurados a cada cálculo porque a home é carregada sob
+ * demanda e pode montar depois do menu.
  */
 export function useScrollSpy(ids: string[], offset = 0.4): string {
   const [activeId, setActiveId] = useState<string>(ids[0] ?? '');
 
   useEffect(() => {
-    const elements = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    if (ids.length === 0) return;
+    let frame = 0;
 
-    if (elements.length === 0) return;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * offset;
+      let current = ids[0];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      setActiveId(current);
+    };
+    // no máximo um cálculo por frame
+    const schedule = () => {
+      frame ||= requestAnimationFrame(update);
+    };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) setActiveId(visible[0].target.id);
-      },
-      {
-        // ativa quando a seção cruza ~40% da viewport
-        rootMargin: `-${offset * 100}% 0px -${(1 - offset) * 100}% 0px`,
-        threshold: [0, 0.25, 0.5, 0.75, 1],
-      },
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    schedule();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
   }, [ids, offset]);
 
   return activeId;
