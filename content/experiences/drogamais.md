@@ -17,6 +17,13 @@ highlights:
   - "Login único (SSO) via Authentik e servidores MCP com RLS: cada pessoa da empresa acessa só os dados que pode ver, com governança"
   - "Ciência de dados, machine learning e OCR aplicados ao negócio"
   - "Uso do Claude no desenvolvimento de software e na análise de dados"
+  - "Servidor MCP que dá a assistentes de IA acesso governado aos dados da empresa, com catálogo por assunto, consultas verificadas, proteção de dados pessoais e aprovação de acesso"
+  - "Integração de mais de 10 fontes (ERPs, dados de mercado, ponto eletrônico, tabelas de preço e notas fiscais) num modelo de dados único"
+  - "Indicadores de RH a partir do ponto eletrônico: quadro de funcionários, banco de horas e justificativas"
+  - "Análises para centenas de lojas: recompra, coortes de retenção, segmentação de clientes, cesta de compras, ruptura e curva ABC"
+  - "Alerta semanal de ruptura no centro de distribuição, com data prevista de falta e quantidade sugerida de compra"
+  - "Plataforma que envia ofertas e preços direto aos sistemas das lojas, com histórico e log de cada envio"
+  - "Classificação de produtos com IA no cadastro mestre"
 highlights_en:
   - "Automated all data collection at a company that started with no automated processes"
   - "Data Lake with an end-to-end orchestrated medallion architecture, from ingestion to the PostgreSQL analytics layer that serves BI and the platforms (Polars, DuckDB, Prefect)"
@@ -25,6 +32,13 @@ highlights_en:
   - "Single sign-on (SSO) via Authentik and MCP servers with RLS: each person in the company sees only the data they are allowed to, with governance"
   - "Data science, machine learning and OCR applied to the business"
   - "Claude in software development and data analysis"
+  - "MCP server giving AI assistants governed access to company data, with a subject catalog, verified queries, personal data protection and access approval"
+  - "Integrated more than 10 sources (ERPs, market data, time clock, price tables and invoices) into a single data model"
+  - "HR indicators from time clock data: headcount, time bank and absence justifications"
+  - "Analytics for hundreds of stores: repurchase, retention cohorts, customer segmentation, market basket, stockouts and ABC analysis"
+  - "Weekly distribution center stockout alert, with expected shortage date and suggested purchase quantity"
+  - "Platform that sends offers and prices straight to store systems, with history and a log of every delivery"
+  - "AI-based product classification in the master catalog"
 body_en: |
   From data collection to the platforms the whole chain uses every day.
 ---

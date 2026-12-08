@@ -76,7 +76,7 @@ export function Timeline() {
 
                   {exp.highlights.length > 0 && (
                     <ul className={styles.highlights}>
-                      {exp.highlights.map((h) => (
+                      {exp.highlights.slice(0, 7).map((h) => (
                         <li key={h} className={styles.highlight}>
                           <span className={styles.bullet} aria-hidden="true">›</span>{h}
                         </li>

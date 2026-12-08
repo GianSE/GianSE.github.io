@@ -67,6 +67,8 @@ skills:
       - { name: "Parquet" }
       - { name: "SQL" }
       - { name: "PostgreSQL (serving BI)" }
+      - { name: "MariaDB" }
+      - { name: "LGPD" }
       - { name: "Governança de dados (RLS)", name_en: "Data governance (RLS)" }
       - { name: "Data Lake (MinIO, Hugging Face)" }
       - { name: "Arquitetura medalhão", name_en: "Medallion architecture" }
@@ -94,6 +96,10 @@ skills:
       - { name: "Ciência de dados", name_en: "Data science" }
       - { name: "Machine Learning" }
       - { name: "OCR" }
+      - { name: "Análise de coortes", name_en: "Cohort analysis" }
+      - { name: "Curva ABC", name_en: "ABC analysis" }
+      - { name: "Power Query" }
+      - { name: "Excel" }
       - { name: "PyTorch" }
       - { name: "Autoencoders" }
       - { name: "Aprendizado Federado", name_en: "Federated learning" }
