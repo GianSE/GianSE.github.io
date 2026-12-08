@@ -1,88 +1,70 @@
 ---
-title: "Tutoria Tech — Meninas Digitais UTFPR"
-title_en: "Tutoria Tech — Meninas Digitais UTFPR"
+title: "Tutoria Tech"
+title_en: "Tutoria Tech"
 category: "Full Stack"
 featured: true
 order: 4
 date: "2025-06-01"
-description: "Plataforma de gestão de mentoria para o projeto de extensão Meninas Digitais da UTFPR, com sistema de acompanhamento de alunas, controle de acesso por papéis e a Rose — assistente IA com RAG sobre documentos e URLs."
-description_en: "Mentorship management platform for UTFPR's Meninas Digitais outreach program, with student progress tracking, role-based access control, and Rose — an AI assistant with RAG over documents and URLs."
+accent: "#a855f7"
+description: "Plataforma de mentoria do Meninas Digitais da UTFPR, com acompanhamento das alunas e a Rose, uma assistente de IA."
+description_en: "Mentorship platform for UTFPR's Meninas Digitais program, with student tracking and Rose, an AI assistant."
+summary: "Mentoria do Meninas Digitais com assistente de IA."
+summary_en: "Meninas Digitais mentorship with an AI assistant."
 technologies:
   - React
   - Node.js
   - FastAPI
   - PostgreSQL
-  - MinIO
-  - Google Gemini
   - pgvector
+  - Gemini
   - Docker
 highlights:
-  - "Autenticação JWT com três papéis (Admin, Mentora, Aluna) e RBAC"
-  - "Rose IA — assistente com RAG usando Gemini + pgvector, aprende de PDFs e URLs"
-  - "Acompanhamento de progresso em 4 estágios com dashboards por perfil"
+  - "3 perfis com controle de acesso"
+  - "Rose: assistente com RAG (Gemini e pgvector)"
+  - "Sobe inteiro com um docker compose"
 highlights_en:
-  - "JWT authentication with three roles (Admin, Mentor, Student) and RBAC"
-  - "Rose AI — RAG-powered assistant using Gemini + pgvector, learns from PDFs and URLs"
-  - "4-stage progress tracking with per-role dashboards"
+  - "3 roles with access control"
+  - "Rose: RAG assistant (Gemini and pgvector)"
+  - "Runs entirely with one docker compose"
 github: "https://github.com/GianSE/Tutoria_tech"
 demo: ""
 cover: "/uploads/tutoria-tech.webp"
 body_en: |
-  ## The problem
+  ## What it is
 
-  UTFPR's **Meninas Digitais** outreach program connects mentors with high-school students interested in technology. Management used to be scattered — spreadsheets, chat groups, no progress tracking. The platform centralizes all of that.
+  UTFPR's Meninas Digitais program pairs mentors with high school girls interested in technology. Management used to happen in spreadsheets and chat groups. The platform puts it all in one place.
 
-  ## What was built
+  ## Features
 
-  **Complete mentorship management**
-  Three roles with distinct dashboards: Admin controls everything, Mentors track their teams, Students view their own progress. Teams are created with automatic access codes, meetings are scheduled, and materials are organized by category.
+  - Three roles (Admin, Mentor and Student), each with its own dashboard.
+  - Teams with access codes, scheduled meetings and materials by category.
+  - Student progress tracked in 4 stages.
+  - Rose, an AI assistant that answers based on the program's PDFs and websites (RAG with Gemini and pgvector).
 
-  **Rose — the AI assistant**
-  The most technical part of the project. Rose uses RAG (Retrieval-Augmented Generation) with the Gemini API: PDF documents and URLs are vectorized and stored in PostgreSQL via pgvector. Answers come from the program's real context, not a generic model.
+  ## Stack
 
-  **Infrastructure**
-  FastAPI (Python) handles the entire AI layer — ingestion, vectorization and generation. Node.js with Fastify serves the main API. MinIO stores the files. PostgreSQL + pgvector as the unified database. A single `docker compose up` brings everything up with 46 users and pre-loaded demo data.
-
-  ## Architecture
-
-  ```
-  React (frontend)
-    └─► Fastify/Node.js (API + JWT/RBAC auth)
-          ├─► PostgreSQL + pgvector  (data + embeddings)
-          ├─► MinIO                  (files and materials)
-          └─► FastAPI (Python)       (RAG: Gemini + pgvector)
-  ```
+  React on the frontend, Node.js with Fastify for the main API and FastAPI (Python) for the AI layer. PostgreSQL with pgvector stores data and embeddings, and MinIO stores files. A single `docker compose up` starts everything with 46 demo users.
 
   ## Context
 
-  Academic outreach project developed by a team of 4, delivered with complete documentation and a video tutorial for UTFPR.
+  Outreach project built by a team of 4 and delivered to UTFPR with documentation and a video tutorial.
 ---
 
-## O problema
+## O que é
 
-O projeto de extensão **Meninas Digitais da UTFPR** conecta mentoras a alunas do ensino médio interessadas em tecnologia. A gestão acontecia de forma dispersa — planilhas, grupos de mensagem, sem rastreabilidade de progresso. A plataforma centraliza tudo isso.
+O Meninas Digitais da UTFPR conecta mentoras a alunas do ensino médio interessadas em tecnologia. A gestão era feita em planilhas e grupos de mensagem. A plataforma junta tudo num lugar só.
 
-## O que foi construído
+## O que tem
 
-**Gestão completa de mentoria**
-Três papéis com dashboards distintos: Admin controla tudo, Mentoras acompanham suas equipes, Alunas visualizam seu progresso. Equipes criadas com código de acesso automático, encontros agendados, materiais organizados por categoria.
+- Três perfis (Admin, Mentora e Aluna), cada um com seu painel.
+- Equipes com código de acesso, encontros agendados e materiais por categoria.
+- Progresso das alunas acompanhado em 4 estágios.
+- Rose, assistente de IA que responde com base nos PDFs e sites do programa (RAG com Gemini e pgvector).
 
-**Rose — a assistente IA**
-A parte mais técnica do projeto. Rose usa RAG (Retrieval-Augmented Generation) com a API do Gemini: documentos PDF e URLs são vetorizados e armazenados no PostgreSQL via pgvector. As respostas vêm do contexto real do programa, não de um modelo genérico.
+## Stack
 
-**Infraestrutura**
-FastAPI (Python) cuida de toda a camada de IA — ingestão, vetorização e geração. Node.js com Fastify serve a API principal. MinIO armazena os arquivos. PostgreSQL + pgvector como banco unificado. Um único `docker compose up` sobe tudo com 46 usuários e dados de demonstração pré-carregados.
-
-## Arquitetura
-
-```
-React (frontend)
-  └─► Fastify/Node.js (API + auth JWT/RBAC)
-        ├─► PostgreSQL + pgvector  (dados + embeddings)
-        ├─► MinIO                  (arquivos e materiais)
-        └─► FastAPI (Python)       (RAG: Gemini + pgvector)
-```
+React no front, Node.js com Fastify na API principal e FastAPI (Python) na camada de IA. PostgreSQL com pgvector guarda dados e embeddings, e o MinIO guarda os arquivos. Um `docker compose up` sobe tudo com 46 usuários de demonstração.
 
 ## Contexto
 
-Projeto acadêmico de extensão desenvolvido em equipe de 4, entregue com documentação completa e tutorial em vídeo para a UTFPR.
+Projeto de extensão feito em equipe de 4 pessoas e entregue à UTFPR com documentação e tutorial em vídeo.

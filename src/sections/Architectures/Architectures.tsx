@@ -86,6 +86,9 @@ export function Architectures() {
   const t = STRINGS[locale].architectures;
   const architectures = getArchitectures().map((a) => localizeArchitecture(a, locale));
 
+  // Sem conteúdo em content/architectures/, a seção não aparece.
+  if (architectures.length === 0) return null;
+
   return (
     <Section
       id="architectures"

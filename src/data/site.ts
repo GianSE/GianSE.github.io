@@ -1,3 +1,5 @@
+import { getArchitectures } from '@/services/content.service';
+
 /**
  * Configuração estática do site: identidade, links sociais e navegação.
  * (Conteúdo editorial vem do CMS; isto são constantes de infraestrutura.)
@@ -27,7 +29,7 @@ export const SITE = {
   url: 'https://gianse.github.io',
 } as const;
 
-export const NAV_LINKS: NavLink[] = [
+const ALL_NAV_LINKS: NavLink[] = [
   { id: 'hero', label: 'Início' },
   { id: 'about', label: 'Sobre' },
   { id: 'skills', label: 'Competências' },
@@ -36,6 +38,13 @@ export const NAV_LINKS: NavLink[] = [
   { id: 'timeline', label: 'Timeline' },
   { id: 'contact', label: 'Contato' },
 ];
+
+/** Seções opcionais só entram no menu quando têm conteúdo (ex.: Arquiteturas). */
+const HAS_ARCHITECTURES = getArchitectures().length > 0;
+
+export const NAV_LINKS: NavLink[] = ALL_NAV_LINKS.filter(
+  (l) => l.id !== 'architectures' || HAS_ARCHITECTURES,
+);
 
 export const SOCIAL_LINKS: SocialLink[] = [
   { label: 'GitHub', href: SITE.githubUrl, icon: 'github' },

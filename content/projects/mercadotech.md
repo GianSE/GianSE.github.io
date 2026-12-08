@@ -1,33 +1,31 @@
 ---
-title: "mercadotech — Mercado de Tecnologia no Brasil (TCC)"
-title_en: "mercadotech — The Tech Job Market in Brazil (Thesis)"
+title: "mercadotech"
+title_en: "mercadotech"
 category: "Dados"
 featured: true
 order: 1
 date: "2026-10-01"
-description: "TCC em Engenharia da Computação na UTFPR: plataforma analítica sobre os microdados da RAIS e do CAGED que mede o emprego formal em tecnologia no Brasil de 2007 a 2026. Data lake em arquitetura medalhão rodando 100% em nuvem e sem servidor — GitHub Actions + Hugging Face — com dashboard que consulta os dados no navegador via DuckDB-Wasm."
-description_en: "Computer Engineering thesis at UTFPR: an analytics platform over the RAIS and CAGED microdata that measures formal tech employment in Brazil from 2007 to 2026. Medallion data lake running fully in the cloud with no server — GitHub Actions + Hugging Face — and a dashboard that queries the data in the browser with DuckDB-Wasm."
+accent: "#22c55e"
+description: "Meu TCC na UTFPR. Mostra como o emprego formal em tecnologia mudou no Brasil de 2007 a 2026, com dados públicos da RAIS e do CAGED."
+description_en: "My undergraduate thesis at UTFPR. It shows how formal tech employment in Brazil changed from 2007 to 2026, using public RAIS and CAGED data."
+summary: "TCC sobre o mercado de TI no Brasil, de 2007 a 2026."
+summary_en: "Thesis on the tech job market in Brazil, 2007 to 2026."
 technologies:
   - Python
   - DuckDB
-  - DuckDB-Wasm
-  - Parquet
-  - Hugging Face Hub
+  - Hugging Face
   - GitHub Actions
   - React
   - TypeScript
-  - SARIMA / Prophet
-  - Cloudflare Pages
+  - DuckDB-Wasm
 highlights:
-  - "Data lake público no Hugging Face: 661 GB de microdados viram 56,7 GB em Parquet (Bronze) e 36,5 milhões de registros de TI (Silver)"
-  - "Pipeline incremental no GitHub Actions, toda segunda-feira, sem servidor próprio"
-  - "Dashboard estático que consulta a camada Gold no navegador com DuckDB-Wasm"
-  - "Previsão do saldo mensal (SARIMA) e nowcast do estoque com erro médio de 1,1%"
+  - "1,36 milhão de vínculos de TI em 2025, 162% a mais que em 2007"
+  - "Data lake público no Hugging Face"
+  - "Atualiza sozinho toda semana, sem servidor"
 highlights_en:
-  - "Public data lake on Hugging Face: 661 GB of microdata become 56.7 GB of Parquet (Bronze) and 36.5 million tech records (Silver)"
-  - "Incremental pipeline on GitHub Actions, every Monday, with no server of its own"
-  - "Static dashboard that queries the Gold layer in the browser with DuckDB-Wasm"
-  - "Monthly net-hiring forecast (SARIMA) and stock nowcast with a 1.1% mean error"
+  - "1.36 million tech jobs in 2025, 162% more than in 2007"
+  - "Public data lake on Hugging Face"
+  - "Updates itself every week, with no server"
 github: "https://github.com/GianSE/mercadotech"
 demo: "https://mercadotech.pages.dev/"
 links:
@@ -35,84 +33,51 @@ links:
     label_en: "Data on Hugging Face"
     url: "https://huggingface.co/datasets/Gianpedro/gold-analise-mercado-ti"
 cover: "/uploads/mercadotech.webp"
+preview: "/uploads/mercadotech-preview.webp"
 body_en: |
-  ## Context
+  ## What it is
 
-  Undergraduate thesis (TCC) in Computer Engineering at UTFPR, Cornélio Procópio campus, advised by Prof. Me. Francisco Pereira Junior.
+  My Computer Engineering thesis at UTFPR, advised by Prof. Francisco Pereira Junior. The dashboard answers five questions about the tech job market in Brazil: how much it grew, where the jobs are, whether they got better, who earns less and where the market is heading.
 
-  ## The problem
+  ## Some findings
 
-  Neither RAIS nor CAGED — the public employment microdata from Brazil's Ministry of Labor — flags a job as "tech". The project builds that cut and answers five questions with it, each one a dashboard page and a thesis section:
+  - Tech jobs went from 519 thousand in 2007 to 1.36 million in 2025.
+  - 58% of tech professionals work outside tech companies.
+  - Median pay, measured in minimum wages, stayed flat for 18 years.
+  - The nowcast of total jobs has a 1.1% average error.
 
-  1. How much did the market grow? From 519,271 formal tech jobs in 2007 to 1,361,231 in 2025: +162%.
-  2. Where is tech work? 58% of tech professionals work outside tech companies.
-  3. Did job quality improve? Not in relative pay: the median in minimum wages stayed flat for 18 years.
-  4. Who earns less, and why? Black people and women, through different mechanisms.
-  5. Where is the market heading? Estimating the present (nowcast, 1.1% error) is far more accurate than forecasting the future.
+  ## How it works
 
-  ## The tech cut
+  The data goes through three layers: Bronze (raw files), Silver (only tech jobs, decoded) and Gold (ready-to-use tables). Processing runs on GitHub Actions every Monday, and each layer is stored in a public Hugging Face repository. The site is static and queries the Gold layer right in the browser with DuckDB-Wasm.
 
-  Each record carries two independent labels: sector (the company has an IT activity, CNAE 2.0) and occupation (the worker has an IT occupation, CBO 2002, in any sector). Keeping both lenses separate is what reveals the central finding: most tech work happens outside tech companies.
+  A job counts as tech in two ways: the company works in IT (CNAE code) or the person has an IT occupation (CBO code), in any sector. Keeping both apart is what shows that most tech work happens outside tech companies.
 
-  ## Architecture
+  ## Size
 
-  Medallion architecture running fully in the cloud with no server of its own:
-
-  ```
-  MTE FTP (RAIS + CAGED)
-    └─► GitHub Actions (ephemeral runners)
-          ├─► Bronze  raw microdata as Parquet ZSTD   (661 GB → 56.7 GB)
-          ├─► Silver  tech cut + dictionary decoding  (36.5M records)
-          └─► Gold    aggregates, cubes and models    (a few MB)
-                └─► Hugging Face Hub (the data lake itself)
-                      └─► React dashboard + DuckDB-Wasm in the browser
-  ```
-
-  Every layer is a public Hugging Face repository (ODC-BY). There is no local copy and no "publish later" step: the repository is the data lake.
-
-  ## Pipeline
-
-  - Runs every Monday, chaining steps by real data dependency, not by schedule.
-  - Incremental: each step first checks what exists at the source but not at the destination, then processes each pending (table, year) pair in its own job, up to four in parallel.
-  - Replace, not append: rebuilding a Silver year swaps that year's folder in a single commit. If any source file fails, nothing is published.
+  - Bronze: 661 GB of text compressed into 56.7 GB of Parquet.
+  - Silver: 36.5 million tech records.
+  - Gold: a few MB.
 ---
 
-## Contexto
+## O que é
 
-Trabalho de Conclusão de Curso em Engenharia da Computação na UTFPR, câmpus Cornélio Procópio, com orientação do Prof. Me. Francisco Pereira Junior.
+Meu TCC de Engenharia da Computação na UTFPR, com orientação do Prof. Francisco Pereira Junior. O dashboard responde cinco perguntas sobre o mercado de TI no Brasil: quanto cresceu, onde estão as vagas, se elas melhoraram, quem ganha menos e para onde o mercado vai.
 
-## O problema
+## Alguns resultados
 
-Nem a RAIS nem o CAGED — os microdados públicos de emprego do Ministério do Trabalho — marcam um vínculo como "de tecnologia". O projeto constrói esse recorte e responde cinco perguntas com ele, cada uma uma página do dashboard e uma seção do TCC:
+- Os vínculos de TI passaram de 519 mil em 2007 para 1,36 milhão em 2025.
+- 58% dos profissionais de TI trabalham fora de empresas de TI.
+- A mediana salarial, medida em salários mínimos, ficou estável em 18 anos.
+- A estimativa do total de vagas no ano corrente (nowcast) erra em média 1,1%.
 
-1. Quanto o mercado cresceu? De 519.271 vínculos formais de TI em 2007 para 1.361.231 em 2025: +162%.
-2. Onde está o trabalho de TI? 58% dos profissionais de TI trabalham fora de empresas de TI.
-3. O emprego melhorou em qualidade? Não em remuneração relativa: a mediana em salários mínimos ficou estável em 18 anos.
-4. Quem ganha menos, e por quê? Pessoas negras e mulheres, por mecanismos distintos.
-5. Para onde o mercado vai? Estimar o presente (nowcast, erro de 1,1%) é bem mais preciso que prever o futuro.
+## Como funciona
 
-## O recorte de tecnologia
+Os dados passam por três camadas: Bronze (arquivos brutos), Silver (só os vínculos de TI, já traduzidos) e Gold (tabelas prontas para o dashboard). O processamento roda no GitHub Actions toda segunda-feira, e cada camada fica num repositório público do Hugging Face. O site é estático e consulta a camada Gold direto no navegador com DuckDB-Wasm.
 
-Cada registro carrega dois rótulos independentes: setor (a empresa tem atividade de TI, CNAE 2.0) e ocupação (o trabalhador exerce ocupação de TI, CBO 2002, em qualquer setor). Manter as duas lentes separadas é o que mostra o achado central: a maior parte do trabalho de TI acontece fora das empresas de TI.
+Um vínculo conta como TI de duas formas: a empresa é de TI (código CNAE) ou a pessoa tem ocupação de TI (código CBO), em qualquer setor. Separar as duas coisas é o que mostra que a maior parte do trabalho de TI acontece fora das empresas de TI.
 
-## Arquitetura
+## Volume
 
-Arquitetura medalhão executada inteiramente em nuvem, sem servidor próprio:
-
-```
-FTP do MTE (RAIS + CAGED)
-  └─► GitHub Actions (executores efêmeros)
-        ├─► Bronze  microdados como vieram, em Parquet ZSTD  (661 GB → 56,7 GB)
-        ├─► Silver  recorte de TI + tradução por dicionário  (36,5 mi registros)
-        └─► Gold    agregados, cubos e modelos               (poucos MB)
-              └─► Hugging Face Hub (o próprio data lake)
-                    └─► Dashboard React + DuckDB-Wasm no navegador
-```
-
-Cada camada é um repositório público no Hugging Face (licença ODC-BY). Não existe cópia local nem etapa de "publicar depois": o repositório é o data lake.
-
-## Pipeline
-
-- Roda toda segunda-feira e encadeia as etapas por dependência real de dados, não por horário.
-- Incremental: cada etapa primeiro verifica o que existe na origem e não no destino, e depois processa cada par (tabela, ano) pendente num job próprio, até quatro em paralelo.
-- Substituição, não acréscimo: reconstruir um ano da Silver substitui a pasta daquele ano num único commit. Se algum arquivo de origem falhar, nada é publicado.
+- Bronze: 661 GB de texto viram 56,7 GB em Parquet.
+- Silver: 36,5 milhões de registros de TI.
+- Gold: poucos MB.

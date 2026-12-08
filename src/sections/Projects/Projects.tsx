@@ -52,7 +52,7 @@ export function Projects() {
           viewport={viewportOnce}
         >
           {visible.map((project) => (
-            <ProjectCard key={project.slug} project={project} categoryLabel={t.categories[project.category] ?? project.category} />
+            <ProjectCard key={project.slug} project={project} />
           ))}
         </motion.div>
       </AnimatePresence>

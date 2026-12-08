@@ -30,11 +30,18 @@ export interface Project extends ContentMeta {
   category: ProjectCategory;
   description: string;
   description_en?: string;
+  /** resumo curto para o card (cai para description se ausente) */
+  summary?: string;
+  summary_en?: string;
   featured: boolean;
   technologies: string[];
   highlights: string[];
   highlights_en?: string[];
   cover?: string;
+  /** imagem grande da página de detalhes (print do produto, figura do artigo) */
+  preview?: string;
+  /** cor de destaque do projeto (hex), usada no brilho do topo da página */
+  accent?: string;
   github?: string;
   demo?: string;
   links?: ProjectLink[];

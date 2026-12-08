@@ -43,7 +43,7 @@ export const STRINGS = {
     projects: {
       eyebrow: '// projetos',
       title: 'O que construí',
-      subtitle: 'Sistemas, plataformas e soluções construídos do conceito ao deploy.',
+      subtitle: 'Projetos de dados, pesquisa e desenvolvimento web.',
       all: 'Todos',
       empty: 'Nenhum projeto nesta categoria ainda.',
       viewDetails: 'Ver detalhes',
@@ -86,7 +86,7 @@ export const STRINGS = {
     projectDetail: {
       back: '← Voltar aos projetos',
       github: 'GitHub',
-      demo: 'Demo ao vivo',
+      demo: 'Abrir site',
       highlights: 'Destaques',
       technologies: 'Tecnologias',
       date: 'Data',
@@ -140,7 +140,7 @@ export const STRINGS = {
     projects: {
       eyebrow: '// projects',
       title: 'What I have built',
-      subtitle: 'Systems, platforms and solutions built from concept to deploy.',
+      subtitle: 'Data, research and web development projects.',
       all: 'All',
       empty: 'No projects in this category yet.',
       viewDetails: 'View details',
@@ -183,7 +183,7 @@ export const STRINGS = {
     projectDetail: {
       back: '← Back to projects',
       github: 'GitHub',
-      demo: 'Live demo',
+      demo: 'Open site',
       highlights: 'Highlights',
       technologies: 'Technologies',
       date: 'Date',

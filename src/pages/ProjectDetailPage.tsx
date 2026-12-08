@@ -1,5 +1,7 @@
+import type { CSSProperties } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { marked } from 'marked';
 import { useSeo } from '@/hooks/useSeo';
 import { useLocale } from '@/hooks/useLocale';
 import { STRINGS } from '@/i18n/strings';
@@ -19,26 +21,22 @@ export default function ProjectDetailPage() {
   if (!projectRaw) return <Navigate to="/404" replace />;
 
   const project = localizeProject(projectRaw, locale);
-  const { title, category, description, technologies, highlights, cover, github, demo, links = [], date, body } = project;
+  const { title, category, description, technologies, highlights, preview, accent, github, demo, links = [], date, body } = project;
   const categoryLabel = STRINGS[locale].projects.categories[category] ?? category;
+  // Conteúdo vem dos .md do próprio repositório (confiável), então o HTML gerado é seguro.
+  const bodyHtml = marked.parse(body, { async: false });
 
   useSeo({ title, path: `/projetos/${slug}` });
 
   return (
     <motion.article
       className={styles.wrap}
+      style={{ '--accent': accent ?? 'var(--brand-2)' } as CSSProperties}
       variants={staggerContainer(0.08)}
       initial="hidden"
       animate="visible"
     >
-      {/* Hero do projeto */}
-      <div className={styles.hero}>
-        {cover && (
-          <div className={styles.coverWrap}>
-            <img src={cover} alt={title} className={styles.cover} />
-            <div className={styles.coverOverlay} />
-          </div>
-        )}
+      <header className={styles.hero}>
         <div className={`container ${styles.heroContent}`}>
           <motion.div variants={fadeInUp}>
             <Link to="/#projects" className={styles.back}>
@@ -51,14 +49,14 @@ export default function ProjectDetailPage() {
           <motion.h1 variants={fadeInUp} className={styles.title}>{title}</motion.h1>
           <motion.p variants={fadeInUp} className={styles.description}>{description}</motion.p>
           <motion.div variants={fadeInUp} className={styles.actions}>
-            {github && (
-              <Button as="a" href={github} target="_blank" rel="noopener noreferrer" variant="secondary" size="sm">
-                <Icon name="github" size={16} /> {t.github}
-              </Button>
-            )}
             {demo && (
               <Button as="a" href={demo} target="_blank" rel="noopener noreferrer" size="sm">
                 <Icon name="external" size={16} /> {t.demo}
+              </Button>
+            )}
+            {github && (
+              <Button as="a" href={github} target="_blank" rel="noopener noreferrer" variant="secondary" size="sm">
+                <Icon name="github" size={16} /> {t.github}
               </Button>
             )}
             {links.map((l) => (
@@ -68,17 +66,22 @@ export default function ProjectDetailPage() {
             ))}
           </motion.div>
         </div>
-      </div>
+      </header>
+
+      {preview && (
+        <motion.figure variants={fadeInUp} className={`container ${styles.previewWrap}`}>
+          <img src={preview} alt={title} className={styles.preview} />
+        </motion.figure>
+      )}
 
       <div className="container">
         <div className={styles.grid}>
-          {/* Conteúdo Markdown */}
-          <motion.div variants={fadeInUp} className={styles.body}>
-            {/* Renderiza o body Markdown como texto (rich content no Sprint futuro) */}
-            <pre className={styles.prose}>{body}</pre>
-          </motion.div>
+          <motion.div
+            variants={fadeInUp}
+            className={styles.prose}
+            dangerouslySetInnerHTML={{ __html: bodyHtml }}
+          />
 
-          {/* Sidebar */}
           <motion.aside variants={fadeInUp} className={styles.sidebar}>
             {highlights.length > 0 && (
               <div className={styles.sideSection}>
@@ -103,7 +106,7 @@ export default function ProjectDetailPage() {
             <div className={styles.sideSection}>
               <h2 className={styles.sideTitle}>{t.date}</h2>
               <p className={styles.date}>
-                {new Date(date).toLocaleDateString(locale === 'en' ? 'en-US' : 'pt-BR', { year: 'numeric', month: 'long' })}
+                {new Date(`${date.slice(0, 10)}T12:00:00`).toLocaleDateString(locale === 'en' ? 'en-US' : 'pt-BR', { year: 'numeric', month: 'long' })}
               </p>
             </div>
           </motion.aside>

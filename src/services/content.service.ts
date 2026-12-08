@@ -129,6 +129,7 @@ export function localizeProject(project: Project, locale: Locale): Project {
     ...project,
     title: project.title_en || project.title,
     description: project.description_en || project.description,
+    summary: project.summary_en || project.summary,
     highlights: project.highlights_en?.length ? project.highlights_en : project.highlights,
     links: project.links?.map((l) => ({ ...l, label: l.label_en || l.label })),
     body: project.body_en || project.body,
