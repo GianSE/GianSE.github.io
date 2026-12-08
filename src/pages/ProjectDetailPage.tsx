@@ -3,6 +3,7 @@ import { Link, useParams, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { marked } from 'marked';
 import { useSeo } from '@/hooks/useSeo';
+import { SITE } from '@/data/site';
 import { useLocale } from '@/hooks/useLocale';
 import { STRINGS } from '@/i18n/strings';
 import { getProjectBySlug, localizeProject } from '@/services/content.service';
@@ -17,16 +18,22 @@ export default function ProjectDetailPage() {
   const { locale } = useLocale();
   const t = STRINGS[locale].projectDetail;
   const projectRaw = getProjectBySlug(slug);
+  const project = projectRaw && localizeProject(projectRaw, locale);
 
-  if (!projectRaw) return <Navigate to="/404" replace />;
+  // hooks sempre antes de qualquer return
+  useSeo({
+    title: project?.title,
+    description: project?.description,
+    image: project?.preview ? `${SITE.url}/og/${slug}.jpg` : undefined,
+    path: `/projetos/${slug}`,
+  });
 
-  const project = localizeProject(projectRaw, locale);
+  if (!project) return <Navigate to="/404" replace />;
+
   const { title, category, description, technologies, highlights, preview, accent, github, demo, links = [], date, body } = project;
   const categoryLabel = STRINGS[locale].projects.categories[category] ?? category;
   // Conteúdo vem dos .md do próprio repositório (confiável), então o HTML gerado é seguro.
   const bodyHtml = marked.parse(body, { async: false });
-
-  useSeo({ title, path: `/projetos/${slug}` });
 
   return (
     <motion.article

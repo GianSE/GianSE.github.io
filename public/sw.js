@@ -1,11 +1,11 @@
 /*
  * Service worker do portfólio (PWA).
- * - Páginas: rede primeiro; sem internet, abre a última versão salva.
- * - Arquivos do site (/assets, imagens, PDFs): cache primeiro e atualiza em segundo plano.
- *   Os arquivos de /assets têm hash no nome, então nunca ficam velhos.
- * - O currículo em PDF fica salvo para abrir/enviar mesmo offline.
+ * - Páginas e currículo em PDF: rede primeiro (sempre a versão atual); sem
+ *   internet, usa o que está salvo.
+ * - Demais arquivos: cache primeiro e atualiza em segundo plano. Os de /assets
+ *   têm hash no nome, então nunca ficam velhos.
  */
-const CACHE = 'portfolio-v1';
+const CACHE = 'portfolio-v2';
 const PRECACHE = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/cv-pt.pdf', '/cv-en.pdf'];
 
 self.addEventListener('install', (event) => {
@@ -20,21 +20,27 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+/** Rede primeiro. Só guarda respostas boas, na chave sem os parâmetros da URL. */
+async function networkFirst(request, key, fallback) {
+  const cache = await caches.open(CACHE);
+  try {
+    const res = await fetch(request);
+    if (res.ok) await cache.put(key, res.clone());
+    return res;
+  } catch (error) {
+    const cached = (await cache.match(key)) || (fallback && (await cache.match(fallback)));
+    if (cached) return cached;
+    throw error;
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 
-  if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('/', copy));
-          return res;
-        })
-        .catch(() => caches.match('/')),
-    );
+  if (request.mode === 'navigate' || url.pathname.endsWith('.pdf')) {
+    event.respondWith(networkFirst(request, url.pathname, request.mode === 'navigate' ? '/' : null));
     return;
   }
 
