@@ -7,7 +7,7 @@ import styles from './Contact.module.css';
 
 /**
  * Mensagem escrita no site. "Enviar" manda por e-mail sem sair da página (via
- * Web3Forms); o botão Gmail abre o rascunho pronto.
+ * Google Apps Script); o botão Gmail abre o rascunho pronto.
  * O LinkedIn não aceita texto vindo de fora, então copiamos e abrimos o perfil.
  */
 export function MessageForm() {
@@ -20,7 +20,7 @@ export function MessageForm() {
   const [sending, setSending] = useState(false);
   const [trap, setTrap] = useState(''); // campo escondido: só robô preenche
   const [sentTo, setSentTo] = useState(''); // preenchido = envio confirmado
-  const direct = Boolean(SITE.web3formsKey);
+  const direct = Boolean(SITE.contactUrl);
 
   const body = [message.trim(), name.trim() && `${t.from} ${name.trim()}.`].filter(Boolean).join('\n\n');
   const subject = name.trim() ? `${t.subject}: ${name.trim()}` : t.subject;
@@ -50,15 +50,16 @@ export function MessageForm() {
     setSending(true);
     setStatus(t.sending);
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
+      // sem cabeçalhos: o corpo vai como text/plain e o navegador não faz
+      // preflight, que o Apps Script não responde
+      const res = await fetch(SITE.contactUrl, {
         method: 'POST',
-        headers: { 'content-type': 'application/json', accept: 'application/json' },
         body: JSON.stringify({
-          access_key: SITE.web3formsKey,
-          subject,
-          name: name.trim() || email.trim(),
+          name: name.trim(),
           email: email.trim(),
           message: message.trim(),
+          lang: locale,
+          trap,
         }),
       });
       const data = (await res.json()) as { success?: boolean };

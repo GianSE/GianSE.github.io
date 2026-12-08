@@ -29,11 +29,10 @@ export const SITE = {
   huggingFaceUser: 'Gianpedro',
   url: 'https://gianse.github.io',
   /**
-   * Chave do Web3Forms (web3forms.com) para o botão "Enviar" do contato.
-   * É feita para ficar no site: só permite mandar mensagem para o e-mail dono dela.
-   * Vazia = o botão não aparece.
+   * App da Web do formulário de contato (scripts/contato-apps-script.gs).
+   * O endereço é público de propósito. Vazio = o botão "Enviar" não aparece.
    */
-  web3formsKey: 'e767c050-d766-4068-aac6-8bc2c6c2103e' as string,
+  contactUrl: 'https://script.google.com/macros/s/AKfycbz9ooRaF9xbyCpM9UdD776Vfs7Z7K0w_GOOXb27rxcjHxvW_SdhE0wATDaNlupklfEiFQ/exec' as string,
 } as const;
 
 const ALL_NAV_LINKS: NavLink[] = [
