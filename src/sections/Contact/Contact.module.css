@@ -35,7 +35,39 @@
 .cardTitle { font-size: var(--fs-lg); font-weight: var(--fw-bold); }
 .cardText  { color: var(--text-muted); font-size: var(--fs-sm); line-height: var(--lh-normal); }
 
-.emailBtn { width: 100%; justify-content: center; }
+.form { display: flex; flex-direction: column; gap: var(--space-3); }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-xs); color: var(--text-muted); }
+.field input,
+.field textarea {
+  width: 100%;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem; /* menor que isso o iPhone dá zoom ao focar */
+  resize: vertical;
+}
+.field input:focus,
+.field textarea:focus { outline: none; border-color: var(--brand-2); }
+.sendLabel { font-size: var(--fs-xs); color: var(--text-faint); }
+.send { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2); }
+.sendBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+.sendBtn:hover { border-color: var(--brand-2); }
+.primary { background: var(--gradient-brand); border-color: transparent; color: #fff; }
+.status { font-size: var(--fs-xs); color: var(--brand-3); min-height: 1.2em; }
 
 .divider {
   display: flex;

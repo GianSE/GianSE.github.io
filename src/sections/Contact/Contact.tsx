@@ -6,6 +6,7 @@ import { STRINGS } from '@/i18n/strings';
 import { Section } from '@/components/Section/Section';
 import { Icon, type IconName } from '@/components/Icon/Icon';
 import { Button } from '@/components/Button/Button';
+import { MessageForm } from './MessageForm';
 import styles from './Contact.module.css';
 
 export function Contact() {
@@ -31,14 +32,7 @@ export function Contact() {
           <h3 className={styles.cardTitle}>{t.cardTitle}</h3>
           <p className={styles.cardText}>{t.cardText}</p>
 
-          <Button
-            as="a"
-            href={`mailto:${SITE.email}`}
-            className={styles.emailBtn}
-          >
-            <Icon name="mail" size={18} />
-            {SITE.email}
-          </Button>
+          <MessageForm />
 
           <div className={styles.divider}>
             <span>{t.connect}</span>
