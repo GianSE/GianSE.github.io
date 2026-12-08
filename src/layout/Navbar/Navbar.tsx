@@ -15,7 +15,7 @@ import styles from './Navbar.module.css';
 
 const NAV_IDS = NAV_LINKS.map((l) => l.id);
 
-/** Ícone de cada seção no menu do computador (aparece na atual e no mouse). */
+/** Ícone de cada seção no menu do computador (aparece só na atual). */
 const NAV_ICONS: Record<string, IconName> = {
   hero: 'home',
   about: 'user',

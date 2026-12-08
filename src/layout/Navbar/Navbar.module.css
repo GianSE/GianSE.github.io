@@ -80,7 +80,7 @@
   background: var(--gradient-brand);
 }
 
-/* ícone recolhido; abre na seção atual, no mouse e no foco do teclado */
+/* ícone recolhido; abre só na seção atual (clique ou rolagem) */
 .linkIcon {
   display: inline-flex;
   width: 0;
@@ -93,8 +93,6 @@
     opacity var(--dur-base) var(--ease-out);
 }
 .linkIcon svg { flex-shrink: 0; }
-.link:hover .linkIcon,
-.link:focus-visible .linkIcon,
 .linkActive .linkIcon {
   width: 15px;
   margin-right: 6px;
