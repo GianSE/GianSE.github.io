@@ -51,8 +51,6 @@
 }
 .field input:focus,
 .field textarea:focus { outline: none; border-color: var(--brand-2); }
-.sendLabel { font-size: var(--fs-xs); color: var(--text-faint); }
-.send { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2); }
 .sendBtn {
   display: flex;
   align-items: center;
@@ -75,6 +73,7 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-6) var(--space-4);
+  justify-content: center;
   text-align: center;
   border: 1px solid #22c55e;
   border-radius: var(--radius-lg);
@@ -91,9 +90,29 @@
   stroke-width: 4;
   stroke-linecap: round;
   stroke-linejoin: round;
-  animation: pop 0.4s var(--ease-out);
+  animation: pop 0.7s 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
-@keyframes pop { from { transform: scale(0.4); opacity: 0; } }
+/* o anel se desenha e depois o visto (pathLength=1 nos traços) */
+.checkRing, .checkMark {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.8s 0.35s ease-in-out forwards;
+}
+.checkMark { animation-duration: 0.45s; animation-delay: 1.05s; }
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgb(255 255 255 / 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes pop { from { transform: scale(0.7); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .check, .checkRing, .checkMark { animation: none; stroke-dashoffset: 0; }
+}
 
 .divider {
   display: flex;
