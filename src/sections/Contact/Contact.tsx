@@ -7,11 +7,13 @@ import { Section } from '@/components/Section/Section';
 import { Icon, type IconName } from '@/components/Icon/Icon';
 import { Button } from '@/components/Button/Button';
 import { MessageForm } from './MessageForm';
+import { useInternalLink } from '@/hooks/useInternalLink';
 import styles from './Contact.module.css';
 
 export function Contact() {
   const { locale } = useLocale();
   const t = STRINGS[locale].contact;
+  const internal = useInternalLink();
 
   return (
     <Section
@@ -61,7 +63,7 @@ export function Contact() {
           <p className={styles.cardText}>{t.cvText}</p>
           <Button
             as="a"
-            href={SITE.cvUrl}
+            {...internal(SITE.cvUrl)}
             variant="secondary"
           >
             <Icon name="file" size={16} />

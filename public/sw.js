@@ -5,7 +5,7 @@
  * - Demais arquivos: cache primeiro e atualiza em segundo plano. Os de /assets
  *   têm hash no nome, então nunca ficam velhos.
  */
-const CACHE = 'portfolio-v5';
+const CACHE = 'portfolio-v6';
 const PRECACHE = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/cv-pt.pdf', '/cv-en.pdf'];
 
 self.addEventListener('install', (event) => {
@@ -24,7 +24,8 @@ self.addEventListener('activate', (event) => {
 async function networkFirst(request, key, fallback) {
   const cache = await caches.open(CACHE);
   try {
-    const res = await fetch(request);
+    // no-cache: confere com o servidor em vez de usar a cópia de 10 minutos
+    const res = await fetch(request, { cache: 'no-cache' });
     if (res.ok) await cache.put(key, res.clone());
     return res;
   } catch (error) {

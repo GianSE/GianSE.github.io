@@ -9,6 +9,7 @@ import { scrollToSection, writeMessage } from '@/utils/scroll';
 import { Button } from '@/components/Button/Button';
 import { Avatar } from '@/components/Avatar/Avatar';
 import { Icon, type IconName } from '@/components/Icon/Icon';
+import { useInternalLink } from '@/hooks/useInternalLink';
 import styles from './Hero.module.css';
 
 const FALLBACK_ROLES = [
@@ -27,6 +28,7 @@ export function Hero({ about }: HeroProps) {
   const typed = useTypewriter(roles);
   const { locale } = useLocale();
   const t = STRINGS[locale].hero;
+  const internal = useInternalLink();
 
   return (
     <section id="hero" className={styles.hero}>
@@ -65,7 +67,7 @@ export function Hero({ about }: HeroProps) {
               {t.viewProjects}
               <Icon name="arrow-right" size={16} />
             </Button>
-            <Button as="a" href={SITE.cvUrl} variant="ghost">
+            <Button as="a" {...internal(SITE.cvUrl)} variant="ghost">
               <Icon name="file" size={16} />
               {t.viewCv}
             </Button>

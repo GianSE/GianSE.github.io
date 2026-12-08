@@ -11,6 +11,7 @@ import { LocaleToggle } from '@/components/LocaleToggle/LocaleToggle';
 import { ShareMenu } from '@/components/ShareMenu/ShareMenu';
 import { Icon, type IconName } from '@/components/Icon/Icon';
 import { Button } from '@/components/Button/Button';
+import { useInternalLink } from '@/hooks/useInternalLink';
 import styles from './Navbar.module.css';
 
 const NAV_IDS = NAV_LINKS.map((l) => l.id);
@@ -41,6 +42,7 @@ const BOTTOM_ITEMS = [
 export function Navbar() {
   const scrolled = useScrolled(24);
   const navigate = useNavigate();
+  const internal = useInternalLink();
   const { pathname } = useLocation();
   const isHome = pathname === '/';
   const isCvPage = pathname === '/curriculo';
@@ -101,7 +103,7 @@ export function Navbar() {
           <ThemeToggle />
           <Button
             as="a"
-            href={isCvPage ? '/' : SITE.cvUrl}
+            {...internal(isCvPage ? '/' : SITE.cvUrl)}
             size="sm"
             className={styles.cvBtn}
           >
