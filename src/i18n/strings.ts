@@ -106,8 +106,6 @@ export const STRINGS = {
       builtWith: 'Construído com React, TypeScript & Vite',
       forAi: 'Versão para IA (llms.txt)',
       install: 'Instalar app',
-      installIos: 'No Safari, toque em Compartilhar e depois em "Adicionar à Tela de Início".',
-      installMenu: 'Abra o menu do navegador e escolha "Instalar app" ou "Adicionar à tela inicial". Se não aparecer, use o Chrome ou o Edge.',
     },
     notFound: {
       title: 'Esta rota não foi encontrada',
@@ -252,8 +250,6 @@ export const STRINGS = {
       builtWith: 'Built with React, TypeScript & Vite',
       forAi: 'Version for AI (llms.txt)',
       install: 'Install app',
-      installIos: 'In Safari, tap Share, then "Add to Home Screen".',
-      installMenu: 'Open the browser menu and choose "Install app" or "Add to Home screen". If it is not there, use Chrome or Edge.',
     },
     notFound: {
       title: 'This route was not found',
