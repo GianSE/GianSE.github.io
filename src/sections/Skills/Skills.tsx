@@ -31,9 +31,13 @@ function SkillTag({ name, delay }: SkillTagProps) {
   );
 }
 
-interface CategoryCardProps { category: SkillCategory; active: boolean; onClick: () => void; }
+interface CategoryCardProps { category: SkillCategory; active: boolean; showAll: boolean; onClick: () => void; }
 
-function CategoryCard({ category, active, onClick }: CategoryCardProps) {
+function CategoryCard({ category, active, showAll, onClick }: CategoryCardProps) {
+  // recolhida: só as principais (ou as 4 primeiras, se a categoria não marcar nenhuma)
+  const core = category.items.filter((i) => i.core);
+  const items = showAll ? category.items : core.length ? core : category.items.slice(0, 4);
+  const hidden = category.items.length - items.length;
   return (
     <motion.div
       className={[styles.card, active ? styles.cardActive : ''].join(' ')}
@@ -56,9 +60,10 @@ function CategoryCard({ category, active, onClick }: CategoryCardProps) {
         whileInView="visible"
         viewport={viewportOnce}
       >
-        {category.items.map((item, i) => (
+        {items.map((item, i) => (
           <SkillTag key={item.name} name={item.name} delay={i * 0.04} />
         ))}
+        {hidden > 0 && <span className={styles.more}>+{hidden}</span>}
       </motion.div>
     </motion.div>
   );
@@ -71,6 +76,9 @@ export function Skills({ about }: SkillsProps) {
   const t = STRINGS[locale].skills;
   const categories = about?.skills?.length ? about.skills : FALLBACK_SKILLS;
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
+  const [showAll, setShowAll] = useState(false);
+  const total = categories.reduce((n, c) => n + c.items.length, 0);
+  const anyCore = categories.some((c) => c.items.some((i) => i.core));
 
   return (
     <Section
@@ -91,10 +99,19 @@ export function Skills({ about }: SkillsProps) {
             key={cat.name}
             category={cat}
             active={activeIdx === i}
+            showAll={showAll || !anyCore}
             onClick={() => setActiveIdx(activeIdx === i ? null : i)}
           />
         ))}
       </motion.div>
+
+      {anyCore && (
+        <div className={styles.toggleWrap}>
+          <button type="button" className={styles.toggle} onClick={() => setShowAll((v) => !v)} aria-expanded={showAll}>
+            {showAll ? t.showCore : t.showAll.replace('{n}', String(total))}
+          </button>
+        </div>
+      )}
     </Section>
   );
 }

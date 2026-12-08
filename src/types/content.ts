@@ -113,6 +113,8 @@ export interface Article extends ContentMeta {
 export interface SkillItem {
   name: string;
   name_en?: string;
+  /** principal: aparece mesmo com a lista recolhida */
+  core?: boolean;
 }
 
 export interface SkillCategory {

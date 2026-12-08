@@ -12,7 +12,7 @@ export const STRINGS = {
       about: 'Sobre',
       skills: 'Competências',
       projects: 'Projetos',
-      architectures: 'Arquiteturas',
+      architectures: 'Arquitetura',
       timeline: 'Timeline',
       contact: 'Contato',
     },
@@ -53,7 +53,9 @@ export const STRINGS = {
     skills: {
       eyebrow: '// competências',
       title: 'Stack técnica',
-      subtitle: 'Tecnologias e ferramentas que uso no dia a dia para construir, escalar e entregar.',
+      subtitle: 'O que mais uso no dia a dia. A lista completa fica a um clique.',
+      showAll: 'Ver todas as {n} competências',
+      showCore: 'Mostrar só as principais',
     },
     projects: {
       eyebrow: '// projetos',
@@ -65,9 +67,9 @@ export const STRINGS = {
       categories: { 'Full Stack': 'Full Stack', Dados: 'Dados', Pesquisa: 'Pesquisa', DevOps: 'DevOps' } as Record<string, string>,
     },
     architectures: {
-      eyebrow: '// arquiteturas',
-      title: 'Arquiteturas corporativas',
-      subtitle: 'Diagramas dos principais sistemas e fluxos que projeto e implemento.',
+      eyebrow: '// em produção',
+      title: 'O que construí na Drogamais',
+      subtitle: 'O caminho dos dados, da fonte até cada pessoa da rede.',
     },
     timeline: {
       eyebrow: '// trajetória',
@@ -156,7 +158,7 @@ export const STRINGS = {
       about: 'About',
       skills: 'Skills',
       projects: 'Projects',
-      architectures: 'Architectures',
+      architectures: 'Architecture',
       timeline: 'Timeline',
       contact: 'Contact',
     },
@@ -197,7 +199,9 @@ export const STRINGS = {
     skills: {
       eyebrow: '// skills',
       title: 'Tech stack',
-      subtitle: 'Technologies and tools I use day-to-day to build, scale and ship.',
+      subtitle: 'What I use most day to day. The full list is one click away.',
+      showAll: 'See all {n} skills',
+      showCore: 'Show only the main ones',
     },
     projects: {
       eyebrow: '// projects',
@@ -209,9 +213,9 @@ export const STRINGS = {
       categories: { 'Full Stack': 'Full Stack', Dados: 'Data', Pesquisa: 'Research', DevOps: 'DevOps' } as Record<string, string>,
     },
     architectures: {
-      eyebrow: '// architectures',
-      title: 'Corporate architectures',
-      subtitle: 'Diagrams of the main systems and flows I design and implement.',
+      eyebrow: '// in production',
+      title: 'What I built at Drogamais',
+      subtitle: 'How data flows from the source to every person in the chain.',
     },
     timeline: {
       eyebrow: '// journey',

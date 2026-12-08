@@ -3,8 +3,8 @@ heroBadge: "Analista de Dados · Drogamais"
 heroBadge_en: "Data Analyst · Drogamais"
 headline: "Engenheiro de Dados e Software"
 headline_en: "Data & Software Engineer"
-subheadline: "Construo pipelines de dados, plataformas web e arquiteturas que conectam sistemas, com foco em automação e entrega."
-subheadline_en: "I build data pipelines, web platforms and architectures that connect systems, with a focus on automation and delivery."
+subheadline: "Ajudei a levar a Drogamais de nenhum processo automatizado a um Data Lake em tempo real, com mais de 30 plataformas usadas da diretoria ao cliente final."
+subheadline_en: "I helped take Drogamais from zero automated processes to a real-time Data Lake, with more than 30 platforms used from the board to the end customer."
 avatar: "/uploads/avatar.jpg"
 roles:
   - "Data Engineer"
@@ -30,13 +30,11 @@ expertise_en:
   - "Applied AI with Claude and MCP"
   - "Data governance and secure access"
 paragraphs:
-  - "Engenheiro da Computação pela UTFPR e Analista de Dados na Drogamais. Ajudei a levar a rede de nenhum processo automatizado a um Data Lake com arquitetura medalhão orquestrada de ponta a ponta, com a camada analítica em PostgreSQL servindo o BI e dados atualizados em tempo real, na arquitetura Lambda."
-  - "Desenvolvo os sistemas corporativos da rede: mais de 30 plataformas em React e Node.js, usadas da diretoria ao cliente final da farmácia, que consomem a camada analítica filtrada por usuário com RLS e login único (SSO) via Authentik. Também criei servidores MCP com RLS, para que cada pessoa da empresa consulte só os dados que pode ver."
-  - "Trabalho com ciência de dados, machine learning e OCR, e no TCC fiz previsões com séries temporais. Uso o Claude no dia a dia para desenvolver e analisar dados."
+  - "Engenheiro da Computação pela UTFPR e Analista de Dados na Drogamais, onde construo a plataforma de dados e os sistemas que a rede usa todo dia."
+  - "Na universidade, pesquiso IA aplicada (aprendizado federado e comunicação semântica), com trabalhos publicados no SBrT e no SICITE, e mantenho datasets abertos no Hugging Face."
 paragraphs_en:
-  - "Computer Engineer from UTFPR and Data Analyst at Drogamais. I helped take the chain from zero automated processes to a Data Lake with an end-to-end orchestrated medallion architecture, a PostgreSQL analytics layer serving BI and real-time data, on a Lambda architecture."
-  - "I build the chain's corporate systems: more than 30 React and Node.js platforms, used from the board of directors to the pharmacy's end customer, consuming the analytics layer filtered per user with RLS and single sign-on (SSO) via Authentik. I also created MCP servers with RLS, so each person in the company queries only the data they are allowed to see."
-  - "I work with data science, machine learning and OCR, and my thesis included time series forecasting. I use Claude every day to build software and analyze data."
+  - "Computer Engineer from UTFPR and Data Analyst at Drogamais, where I build the data platform and the systems the chain uses every day."
+  - "At the university, I research applied AI (federated learning and semantic communication), with work published at SBrT and SICITE, and maintain open datasets on Hugging Face."
 stats:
   # Todos calculados no site (src/hooks/useLiveStats.ts). "value" é só o valor de reserva.
   - label: "Meses em produção na Drogamais"
@@ -61,28 +59,28 @@ skills:
     name_en: "Data Engineering"
     icon: "database"
     items:
-      - { name: "Python" }
-      - { name: "Polars" }
-      - { name: "DuckDB" }
+      - { name: "Python", core: true }
+      - { name: "Polars", core: true }
+      - { name: "DuckDB", core: true }
       - { name: "Parquet" }
-      - { name: "SQL" }
-      - { name: "PostgreSQL (serving BI)" }
+      - { name: "SQL", core: true }
+      - { name: "PostgreSQL (serving BI)", core: true }
       - { name: "MariaDB" }
       - { name: "LGPD" }
       - { name: "Governança de dados (RLS)", name_en: "Data governance (RLS)" }
       - { name: "Data Lake (MinIO, Hugging Face)" }
       - { name: "Arquitetura medalhão", name_en: "Medallion architecture" }
       - { name: "Arquitetura Lambda", name_en: "Lambda architecture" }
-      - { name: "Prefect" }
+      - { name: "Prefect", core: true }
       - { name: "Web Scraping" }
       - { name: "Power Automate" }
   - name: "Desenvolvimento"
     name_en: "Development"
     icon: "code"
     items:
-      - { name: "React" }
-      - { name: "TypeScript" }
-      - { name: "Node.js" }
+      - { name: "React", core: true }
+      - { name: "TypeScript", core: true }
+      - { name: "Node.js", core: true }
       - { name: "FastAPI" }
       - { name: "APIs REST" }
       - { name: "Tailwind CSS" }
@@ -94,7 +92,7 @@ skills:
     icon: "sparkles"
     items:
       - { name: "Ciência de dados", name_en: "Data science" }
-      - { name: "Machine Learning" }
+      - { name: "Machine Learning", core: true }
       - { name: "OCR" }
       - { name: "Análise de coortes", name_en: "Cohort analysis" }
       - { name: "Curva ABC", name_en: "ABC analysis" }
@@ -105,13 +103,13 @@ skills:
       - { name: "Aprendizado Federado", name_en: "Federated learning" }
       - { name: "RAG (Gemini + pgvector)" }
       - { name: "Séries temporais (SARIMA, Prophet)", name_en: "Time series (SARIMA, Prophet)" }
-      - { name: "Claude" }
-      - { name: "MCP" }
+      - { name: "Claude", core: true }
+      - { name: "MCP", core: true }
   - name: "Infraestrutura"
     name_en: "Infrastructure"
     icon: "server"
     items:
-      - { name: "Docker" }
+      - { name: "Docker", core: true }
       - { name: "Authentik (SSO)" }
       - { name: "GitHub Actions" }
       - { name: "CI/CD" }

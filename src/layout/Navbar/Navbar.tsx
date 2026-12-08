@@ -33,8 +33,8 @@ const NAV_ICONS: Record<string, IconName> = {
  */
 const BOTTOM_ITEMS = [
   { id: 'hero', icon: 'home', covers: ['hero', 'about'] },
-  { id: 'projects', icon: 'folder', covers: ['projects', 'architectures'] },
-  { id: 'timeline', icon: 'clock', covers: ['timeline', 'skills'] },
+  { id: 'timeline', icon: 'clock', covers: ['timeline', 'architectures'] },
+  { id: 'projects', icon: 'folder', covers: ['projects', 'skills'] },
   { id: 'contact', icon: 'mail', covers: ['contact'] },
   { id: 'cv', icon: 'file', covers: [] },
 ] as const satisfies readonly { id: string; icon: IconName; covers: readonly string[] }[];

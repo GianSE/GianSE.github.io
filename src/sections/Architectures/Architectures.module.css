@@ -1,6 +1,6 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
   gap: var(--space-6);
 }
 
@@ -34,8 +34,7 @@
 /* Diagrama de fluxo */
 .flow {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: stretch;
   gap: var(--space-2);
   padding: var(--space-5);
   border-radius: var(--radius-md);
@@ -58,7 +57,8 @@
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  min-width: 90px;
+  flex: 1 1 0;
+  min-width: 0;
   text-align: center;
 }
 
@@ -67,20 +67,20 @@
   font-size: var(--fs-xs);
   font-weight: var(--fw-semibold);
   color: var(--text);
-  white-space: nowrap;
 }
 
 .nodeDesc {
-  font-size: 10px;
-  color: var(--text-faint);
-  white-space: nowrap;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-muted);
 }
 
 .arrow {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   color: var(--brand-3);
   flex-shrink: 0;
+  align-self: center;
 }
 
 .body {
@@ -96,8 +96,9 @@
   margin-top: auto;
 }
 
-@media (max-width: 600px) {
-  .grid { grid-template-columns: 1fr; }
-  .flow { flex-direction: column; align-items: flex-start; }
+/* telas menores: o fluxo vira uma lista de cima para baixo */
+@media (max-width: 900px) {
+  .flow { flex-direction: column; padding: var(--space-4); }
+  .node { flex: none; align-items: flex-start; text-align: left; }
   .arrow { transform: rotate(90deg); }
 }

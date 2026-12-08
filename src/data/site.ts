@@ -38,9 +38,9 @@ export const SITE = {
 const ALL_NAV_LINKS: NavLink[] = [
   { id: 'hero', label: 'Início' },
   { id: 'about', label: 'Sobre' },
-  { id: 'projects', label: 'Projetos' },
-  { id: 'architectures', label: 'Arquiteturas' },
   { id: 'timeline', label: 'Timeline' },
+  { id: 'architectures', label: 'Arquitetura' },
+  { id: 'projects', label: 'Projetos' },
   { id: 'skills', label: 'Competências' },
   { id: 'contact', label: 'Contato' },
 ];
