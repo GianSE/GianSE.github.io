@@ -5,7 +5,7 @@ Servidor MCP (Cloudflare Worker) que deixa o Claude montar um currículo focado 
 ## Como usar no Claude
 
 1. Configurações, **Conectores**, **Adicionar conector personalizado**.
-2. URL: `https://curriculo-mcp.<seu-subdominio>.workers.dev/mcp`. Sem autenticação.
+2. URL: `https://curriculo-mcp.gianrodrigues.workers.dev/mcp`. Sem autenticação.
 3. Numa conversa com o conector ligado: "Monta meu currículo para esta vaga:" e cole a descrição.
 
 O Claude lê o currículo mestre, escolhe o que importa e devolve um link do `/curriculo`.

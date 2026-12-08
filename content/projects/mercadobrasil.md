@@ -26,7 +26,7 @@ highlights_en:
   - "Weekly (CAGED) and monthly (RAIS) updates"
   - "Automatic audit of the numbers"
 github: "https://github.com/GianSE/mercadobrasil"
-demo: "https://mercadobrasil.gian-pedro-rodrigues.workers.dev/"
+demo: "https://mercadobrasil.gianrodrigues.workers.dev/"
 links:
   - label: "Datasets no Hugging Face"
     label_en: "Datasets on Hugging Face"
