@@ -5,7 +5,7 @@ import { useTypewriter } from '@/hooks/useTypewriter';
 import { useLocale } from '@/hooks/useLocale';
 import { STRINGS } from '@/i18n/strings';
 import { fadeInUp, scaleIn, staggerContainer } from '@/animations/variants';
-import { scrollToSection } from '@/utils/scroll';
+import { scrollToSection, writeMessage } from '@/utils/scroll';
 import { Button } from '@/components/Button/Button';
 import { Avatar } from '@/components/Avatar/Avatar';
 import { Icon, type IconName } from '@/components/Icon/Icon';
@@ -57,20 +57,17 @@ export function Hero({ about }: HeroProps) {
           </motion.p>
 
           <motion.div variants={fadeInUp} className={styles.actions}>
-            <Button onClick={() => scrollToSection('projects')}>
+            <Button onClick={writeMessage}>
+              <Icon name="mail" size={16} />
+              {t.contact}
+            </Button>
+            <Button onClick={() => scrollToSection('projects')} variant="secondary">
               {t.viewProjects}
               <Icon name="arrow-right" size={16} />
             </Button>
-            <Button
-              as="a"
-              href={SITE.cvUrl}
-              variant="secondary"
-            >
+            <Button as="a" href={SITE.cvUrl} variant="ghost">
               <Icon name="download" size={16} />
               {t.viewCv}
-            </Button>
-            <Button onClick={() => scrollToSection('contact')} variant="ghost">
-              {t.contact}
             </Button>
           </motion.div>
 

@@ -76,6 +76,17 @@ export function MessageForm() {
         </motion.div>
       ) : (
         <motion.form key="form" {...swap} ref={formRef} className={styles.form} onSubmit={submit} noValidate>
+          <label className={`${styles.field} ${styles.messageField}`}>
+            {t.messageLabel}
+            <textarea
+              id="contact-message"
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder={t.messagePlaceholder}
+              rows={4}
+              maxLength={1500}
+            />
+          </label>
           <label className={styles.field}>
             {t.nameLabel}
             <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={80} />
@@ -83,16 +94,6 @@ export function MessageForm() {
           <label className={styles.field}>
             {t.emailLabel}
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" maxLength={120} />
-          </label>
-          <label className={styles.field}>
-            {t.messageLabel}
-            <textarea
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder={t.messagePlaceholder}
-              rows={4}
-              maxLength={1500}
-            />
           </label>
           <input type="text" value={trap} onChange={(e) => setTrap(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
           <button type="submit" className={`${styles.sendBtn} ${styles.primary}`} disabled={sending}>

@@ -40,7 +40,7 @@ export const STRINGS = {
     hero: {
       viewProjects: 'Ver Projetos',
       viewCv: 'Ver Currículo',
-      contact: 'Contato',
+      contact: 'Fale comigo',
       scrollToAbout: 'Rolar para Sobre',
     },
     about: {
@@ -181,7 +181,7 @@ export const STRINGS = {
     hero: {
       viewProjects: 'View Projects',
       viewCv: 'View Resume',
-      contact: 'Contact',
+      contact: 'Message me',
       scrollToAbout: 'Scroll to About',
     },
     about: {
