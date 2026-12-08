@@ -31,7 +31,7 @@ links:
   - label: "Resumo no SICITE 2026"
     label_en: "Abstract at SICITE 2026"
     url: "https://www.even3.com.br/anais/sicite-2026/1745684-comunicacao-semantica-e-aprendizado-federado-na-borda--uma-arquitetura-baseada-em-autoencoders-para-redes-6g/"
-cover: "/uploads/semantic-federated.svg"
+cover: "/uploads/semantic-federated.webp"
 body_en: |
   ## Context
 

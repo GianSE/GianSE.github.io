@@ -26,7 +26,7 @@ highlights_en:
   - "4-stage progress tracking with per-role dashboards"
 github: "https://github.com/GianSE/Tutoria_tech"
 demo: ""
-cover: "/uploads/tutoria-tech.svg"
+cover: "/uploads/tutoria-tech.webp"
 body_en: |
   ## The problem
 

@@ -34,7 +34,7 @@ links:
   - label: "Dados no Hugging Face"
     label_en: "Data on Hugging Face"
     url: "https://huggingface.co/datasets/Gianpedro/gold-analise-mercado-ti"
-cover: "/uploads/mercadotech.svg"
+cover: "/uploads/mercadotech.webp"
 body_en: |
   ## Context
 

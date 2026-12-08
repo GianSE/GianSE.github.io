@@ -33,7 +33,7 @@ links:
   - label: "Datasets no Hugging Face"
     label_en: "Datasets on Hugging Face"
     url: "https://huggingface.co/Gianpedro"
-cover: "/uploads/mercadobrasil.svg"
+cover: "/uploads/mercadobrasil.webp"
 body_en: |
   ## Context
 
