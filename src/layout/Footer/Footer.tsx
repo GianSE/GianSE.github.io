@@ -19,7 +19,9 @@ export function Footer() {
       <div className={`container ${styles.inner}`}>
         <div className={styles.brandCol}>
           <span className={styles.brand}>
-            <span className={styles.mark}>G</span> Gian Pedro Rodrigues
+            <img src="/logo-dark.png" alt="" width={38} height={38} className={`${styles.mark} ${styles.onDark}`} />
+            <img src="/logo-light.png" alt="" width={38} height={38} className={`${styles.mark} ${styles.onLight}`} />
+            Gian Pedro Rodrigues
           </span>
           <p className={styles.tagline}>{SITE.title}</p>
           <div className={styles.socials}>

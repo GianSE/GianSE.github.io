@@ -20,16 +20,11 @@
   font-size: var(--fs-md);
 }
 
-.mark {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: var(--radius-md);
-  font-family: var(--font-mono);
-  color: #fff;
-  background: var(--gradient-brand);
-}
+.mark { width: 38px; height: 38px; }
+/* mesma logo do topo: clara no tema escuro, marinho no claro */
+.onLight { display: none; }
+:global([data-theme='light']) .onLight { display: block; }
+:global([data-theme='light']) .onDark { display: none; }
 
 .tagline {
   margin-top: var(--space-3);
